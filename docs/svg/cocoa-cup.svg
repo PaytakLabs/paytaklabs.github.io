@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Sıcak çikolata fincanı: tezgâhta bekler, Mina müşteriye götürür. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58,34 q16,0 14,14 q-2,12 -16,10" fill="none"/>
+    <path d="M12,26 L62,26 L58,64 Q57,72 48,72 L26,72 Q17,72 16,64 Z" fill="#FFF6E5"/>
+    <ellipse cx="37" cy="26" rx="25" ry="7" fill="#7A4A36"/>
+    <rect x="26" y="18" width="12" height="9" rx="3" fill="#FFFDF7" stroke-width="3.5"/>
+    <path d="M20,40 L56,40" stroke="#D2495B" stroke-width="6"/>
+  </g>
+</svg>

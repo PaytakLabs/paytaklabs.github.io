@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Künefe (Türkiye): tel kadayıf, bakır tabakta; ortasında fıstık. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="40" cy="54" rx="35" ry="17" fill="#D98A4E"/>
+    <path d="M12,42 L12,48 Q16,62 40,62 Q64,62 68,48 L68,42 Z" fill="#E08A35"/>
+    <ellipse cx="40" cy="40" rx="28" ry="15" fill="#F2AE4A"/>
+  </g>
+  <path d="M20,38 q6,-4 10,0 M50,34 q6,-2 9,3 M24,46 q6,3 10,0 M46,49 q7,0 11,-5 M32,30 q5,-2 9,0" fill="none" stroke="#C96F25" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30,40 Q33,33 41,35 Q50,35 50,41 Q46,46 39,45 Q31,46 30,40 Z" fill="#6DAE8A" stroke="#4A2F24" stroke-width="2.5"/>
+  <path d="M14,53 q4,8 12,10" fill="none" stroke="#FFD97A" stroke-width="3" stroke-linecap="round"/>
+</svg>

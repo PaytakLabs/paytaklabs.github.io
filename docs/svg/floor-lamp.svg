@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -178 156 216" width="156" height="216">
+<!-- tools/iso-ciz.py ile üretildi; elle düzenleme. -->
+<ellipse cx="0.0" cy="0.0" rx="70" ry="30" fill="#FFD97A" opacity="0.35"/>
+<path d="M-20.0,-6.0 L-20.0,0.0 A20,8 0 0 0 20.0,0.0 L20.0,-6.0 Z" fill="#7A4A36" stroke="#4A2F24" stroke-width="4" stroke-linejoin="round"/>
+<path d="M7.0,-6.0 L7.0,7.5 A20,8 0 0 0 18.0,0.0 L18.0,-6.0 Z" fill="#4A2F24"/>
+<ellipse cx="0.0" cy="-6.0" rx="20" ry="8.0" fill="#7A4A36" stroke="#4A2F24" stroke-width="4"/>
+<path d="M0.0,-6.0 L0.0,-128.0" stroke="#4A2F24" stroke-width="7" stroke-linecap="round"/>
+<path d="M0.0,-6.0 L0.0,-128.0" stroke="#7A4A36" stroke-width="3" stroke-linecap="round"/>
+<path d="M-18.0,-166.0 L18.0,-166.0 L32.0,-124.0 Q0.0,-114.0 -32.0,-124.0 Z" fill="#FFD97A" stroke="#4A2F24" stroke-width="5" stroke-linejoin="round"/>
+<path d="M6.0,-164.0 L18.0,-164.0 L30.0,-126.0 Q22.0,-120.0 16.0,-119.0 Z" fill="#E9B94F"/>
+</svg>

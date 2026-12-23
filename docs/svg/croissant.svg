@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Kruvasan, tabakta. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="40" cy="60" rx="34" ry="11" fill="#FFFDF7"/>
+    <path d="M10,52 Q8,36 20,32 L28,48 Z" fill="#E9B94F"/>
+    <path d="M70,52 Q72,36 60,32 L52,48 Z" fill="#E9B94F"/>
+    <path d="M20,32 Q24,22 32,22 L36,48 L28,48 Z" fill="#FFD97A"/>
+    <path d="M60,32 Q56,22 48,22 L44,48 L52,48 Z" fill="#FFD97A"/>
+    <path d="M32,22 Q40,14 48,22 L44,50 L36,50 Z" fill="#E9B94F"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" width="240" height="340">
+  <!-- Müşteri: kar leoparı (gözlemevi) Üretici: tools/musteri-ciz.py. Stil: Orman Kulübesi (docs/stil-kilavuzu.md). -->
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M184,308 C226,314 240,276 226,244 C218,226 224,212 230,204 C218,190 198,202 200,226 C204,256 206,274 184,276 Z" fill="#E9ECF2"/>
+    <path d="M230,204 C218,190 198,202 200,226 L222,232 C218,220 224,210 230,204 Z" fill="#7C879E" stroke-width="0"/>
+    <circle cx="62" cy="98" r="25" fill="#E9ECF2"/><circle cx="178" cy="98" r="25" fill="#E9ECF2"/>
+    <circle cx="62" cy="98" r="11" fill="#F4A3A8" stroke-width="0"/><circle cx="178" cy="98" r="11" fill="#F4A3A8" stroke-width="0"/>
+    <ellipse cx="84" cy="322" rx="32" ry="14" fill="#C3CAD8"/>
+    <ellipse cx="156" cy="322" rx="32" ry="14" fill="#C3CAD8"/>
+    <path d="M120,190 C190,190 206,250 200,286 C194,320 160,326 120,326 C80,326 46,320 40,286 C34,250 50,190 120,190 Z" fill="#E9ECF2"/>
+    <ellipse cx="120" cy="280" rx="46" ry="40" fill="#FFFDF7" stroke-width="0"/>
+    <path d="M196,262 C200,300 178,322 140,324 C170,312 188,292 196,262 Z" fill="#C3CAD8" stroke-width="0"/>
+    <ellipse cx="62" cy="262" rx="16" ry="26" fill="#E9ECF2" transform="rotate(18 62 262)"/>
+    <ellipse cx="178" cy="262" rx="16" ry="26" fill="#E9ECF2" transform="rotate(-18 178 262)"/>
+    <ellipse cx="120" cy="150" rx="84" ry="68" fill="#E9ECF2"/>
+    <ellipse cx="102" cy="184" rx="26" ry="20" fill="#FFFDF7" stroke-width="0"/><ellipse cx="138" cy="184" rx="26" ry="20" fill="#FFFDF7" stroke-width="0"/>
+    <path d="M198,164 C192,198 160,218 124,220 C160,208 188,188 198,164 Z" fill="#C3CAD8" stroke-width="0"/>
+    <ellipse cx="98" cy="98" rx="8" ry="6.0" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="142" cy="98" rx="8" ry="6.0" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="120" cy="108" rx="6" ry="4.5" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="54" cy="142" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="186" cy="142" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="56" cy="238" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="184" cy="240" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="52" cy="290" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/><ellipse cx="188" cy="288" rx="7" ry="5.2" fill="none" stroke="#7C879E" stroke-width="5"/>
+  </g>
+  <ellipse cx="92" cy="146" rx="12" ry="15" fill="#4A2F24"/>
+  <ellipse cx="148" cy="146" rx="12" ry="15" fill="#4A2F24"/>
+  <circle cx="96" cy="140" r="4.5" fill="#FFFFFF"/><circle cx="152" cy="140" r="4.5" fill="#FFFFFF"/>
+  <ellipse cx="68" cy="172" rx="14" ry="8" fill="#F4A3A8"/>
+  <ellipse cx="172" cy="172" rx="14" ry="8" fill="#F4A3A8"/>
+  <path d="M110,164 L130,164 L120,174 Z" fill="#F4A3A8" stroke="#4A2F24" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M108,182 Q114,190 120,182 Q126,190 132,182" fill="none" stroke="#4A2F24" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round">
+    <path d="M52,206 Q120,236 188,206 L190,228 Q120,260 50,228 Z" fill="#4A5A86"/>
+    <path d="M150,236 L174,230 L182,276 L158,282 Z" fill="#4A5A86"/>
+  </g>
+  <path d="M60,222 Q120,248 180,222" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round"/>
+</svg>

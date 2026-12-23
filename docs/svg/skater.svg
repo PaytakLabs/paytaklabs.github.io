@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 170" width="160" height="170">
+  <!-- Gölde kayan penguen. Üretici: tools/yardimci-ciz.py -->
+  <g stroke="#4A2F24" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56,146 l0,12 M104,140 l0,12" fill="none"/>
+    <path d="M36,160 L74,160 Q82,160 82,152 M86,154 L122,154 Q130,154 130,146" fill="none" stroke="#8FA9BA" stroke-width="7"/>
+    <ellipse cx="56" cy="145" rx="17" ry="9" fill="#F2A541"/><ellipse cx="104" cy="139" rx="17" ry="9" fill="#F2A541"/>
+    <path d="M42,84 Q12,78 6,58 Q28,54 48,68 Z M118,84 Q148,78 154,58 Q132,54 112,68 Z" fill="#4A5A86"/>
+    <path d="M80,28 C112,28 120,56 118,82 C122,116 112,142 80,142 C48,142 38,116 42,82 C40,56 48,28 80,28 Z" fill="#4A5A86"/>
+    <path d="M80,92 C100,92 104,132 80,134 C56,132 60,92 80,92 Z" fill="#FFF6E5" stroke-width="0"/>
+    <path d="M54,66 Q54,48 70,52 Q80,58 90,52 Q106,48 106,66 Q104,86 80,86 Q56,86 54,66 Z" fill="#FFF6E5" stroke-width="0"/>
+    <path d="M46,86 Q80,102 114,86 L115,98 Q80,114 45,98 Z" fill="#D2495B" stroke-width="5"/>
+    <path d="M46,98 L22,110 L28,122 L50,108 Z" fill="#D2495B" stroke-width="5"/>
+    <path d="M46,44 Q48,12 80,12 Q112,12 114,44 Q80,32 46,44 Z" fill="#FFD97A" stroke-width="5"/>
+    <circle cx="80" cy="11" r="8" fill="#FFFDF7" stroke-width="4"/>
+  </g>
+  <circle cx="68" cy="66" r="5" fill="#4A2F24"/><circle cx="92" cy="66" r="5" fill="#4A2F24"/>
+  <ellipse cx="60" cy="76" rx="6" ry="3.5" fill="#F4A3A8"/><ellipse cx="100" cy="76" rx="6" ry="3.5" fill="#F4A3A8"/>
+  <path d="M73,72 L87,72 L80,81 Z" fill="#F2A541" stroke="#4A2F24" stroke-width="3" stroke-linejoin="round"/>
+</svg>

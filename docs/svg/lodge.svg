@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" width="600" height="560">
+  <!-- Mina'nın kulübesi (Faz 2 Adım 1). Stil: Orman Kulübesi — Ceviz çizgi, düz renk, tek ton gölge, gradyan yok.
+       Tabela yazısı oyunda çeviriden (t('lodge.sign')) bindirilir; burada boş tahta var. -->
+  <g stroke="#4A2F24" stroke-linejoin="round" stroke-linecap="round">
+    <!-- baca -->
+    <rect x="420" y="52" width="56" height="140" rx="6" fill="#EADFCB" stroke-width="7"/>
+    <path d="M420,92 L476,92 M420,132 L476,132 M448,52 L448,92 M436,92 L436,132 M462,132 L462,172" stroke-width="4" opacity="0.45"/>
+    <path d="M412,58 Q420,38 446,42 Q470,36 484,58 Q470,66 448,62 Q426,68 412,58 Z" fill="#FFFDF7" stroke-width="6"/>
+
+    <!-- gövde (kütük duvar) -->
+    <rect x="62" y="214" width="476" height="334" rx="10" fill="#C98A55" stroke-width="7"/>
+    <path d="M66,300 L534,300 M66,372 L534,372 M66,444 L534,444 M66,512 L534,512" stroke="#A9703F" stroke-width="6"/>
+
+    <!-- çatı -->
+    <path d="M22,222 L300,40 L578,222 Q586,240 566,242 L34,242 Q14,240 22,222 Z" fill="#D2495B" stroke-width="7"/>
+    <path d="M300,48 L534,202 L534,218 Q523,226 512,218 Q501,214 490,218 Q479,226 468,218 Q457,214 446,218 Q435,226 424,218 Q413,214 402,218 Q391,226 380,218 Q369,214 358,218 Q347,226 336,218 Q325,214 314,218 Q303,226 292,218 Q281,214 270,218 Q259,226 248,218 Q237,214 226,218 Q215,226 204,218 Q193,214 182,218 Q171,226 160,218 Q149,214 138,218 Q127,226 116,218 Q105,214 94,218 Q83,226 72,218 Q61,214 50,218 L66,218 L66,202 Z" fill="#FFFDF7" stroke-width="6"/>
+    <path d="M300,62 L360,100 Q330,108 316,96 Z" fill="#E3E9EE" stroke="none"/>
+
+    <!-- tabela (yazı oyunda bindirilir) -->
+    <path d="M196,118 L210,96 M404,118 L390,96" stroke-width="5"/>
+    <rect x="150" y="116" width="300" height="58" rx="16" fill="#FFF6E5" stroke-width="6"/>
+
+    <!-- ışık zinciri -->
+    <path d="M70,250 Q185,276 300,250 Q415,276 530,250" fill="none" stroke-width="4"/>
+  </g>
+  <g stroke="#4A2F24" stroke-width="4">
+    <circle cx="98" cy="264" r="8" fill="#FFD97A"/><circle cx="139" cy="270" r="8" fill="#D2495B"/><circle cx="185" cy="272" r="8" fill="#6DAE8A"/><circle cx="231" cy="270" r="8" fill="#FFFDF7"/><circle cx="272" cy="264" r="8" fill="#FFD97A"/><circle cx="328" cy="264" r="8" fill="#D2495B"/><circle cx="369" cy="270" r="8" fill="#6DAE8A"/><circle cx="415" cy="272" r="8" fill="#FFFDF7"/><circle cx="461" cy="270" r="8" fill="#FFD97A"/><circle cx="502" cy="264" r="8" fill="#D2495B"/>
+  </g>
+  <g stroke="#4A2F24" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pencereler: sıcak ışık -->
+    <rect x="92" y="290" width="124" height="98" rx="14" fill="#FFD97A" stroke-width="7"/>
+    <rect x="96" y="352" width="116" height="32" fill="#E9B94F" stroke="none"/>
+    <path d="M154,292 L154,386 M94,338 L214,338" stroke-width="6"/>
+    <rect x="84" y="384" width="140" height="16" rx="6" fill="#A9703F" stroke-width="5"/>
+    <path d="M96,384 Q116,374 136,384 Q156,372 176,384 Q196,374 214,384" fill="#FFFDF7" stroke-width="4"/>
+
+    <rect x="384" y="290" width="124" height="98" rx="14" fill="#FFD97A" stroke-width="7"/>
+    <rect x="388" y="352" width="116" height="32" fill="#E9B94F" stroke="none"/>
+    <path d="M446,292 L446,386 M386,338 L506,338" stroke-width="6"/>
+    <rect x="376" y="384" width="140" height="16" rx="6" fill="#A9703F" stroke-width="5"/>
+    <path d="M388,384 Q408,374 428,384 Q448,372 468,384 Q488,374 506,384" fill="#FFFDF7" stroke-width="4"/>
+
+    <!-- kapı + çelenk -->
+    <path d="M246,548 L246,342 Q246,300 300,300 Q354,300 354,342 L354,548 Z" fill="#A9703F" stroke-width="7"/>
+    <path d="M282,330 L282,544 M318,330 L318,544" stroke-width="4" opacity="0.4"/>
+    <circle cx="300" cy="356" r="26" fill="none" stroke-width="16"/>
+    <circle cx="300" cy="356" r="26" fill="none" stroke="#4F8E6C" stroke-width="8"/>
+    <circle cx="282" cy="342" r="5" fill="#D2495B" stroke-width="3"/>
+    <circle cx="318" cy="342" r="5" fill="#D2495B" stroke-width="3"/>
+    <path d="M292,380 L300,390 L308,380" fill="#D2495B" stroke-width="4"/>
+    <circle cx="338" cy="460" r="7" fill="#FFD97A" stroke-width="4"/>
+
+    <!-- dipteki kar yığınları -->
+    <path d="M40,552 Q60,522 96,530 Q120,512 150,532 Q170,528 180,552 Z" fill="#FFFDF7" stroke-width="6"/>
+    <path d="M420,552 Q436,526 466,532 Q492,512 524,530 Q556,522 566,552 Z" fill="#FFFDF7" stroke-width="6"/>
+  </g>
+</svg>

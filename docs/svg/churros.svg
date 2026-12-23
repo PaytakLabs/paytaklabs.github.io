@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Churros, tabakta; yanında çikolata kasesi. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="40" cy="60" rx="34" ry="11" fill="#FFFDF7"/>
+    <path d="M14,54 L44,16 L52,22 L24,58 Z" fill="#C98A55"/>
+    <path d="M26,58 L56,22 L64,28 L36,60 Z" fill="#E9B94F"/>
+    <ellipse cx="58" cy="54" rx="12" ry="6" fill="#7A4A36"/>
+  </g>
+  <path d="M22,46 L44,20 M34,50 L56,26" stroke="#A9703F" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#FFFDF7"><circle cx="36" cy="34" r="2"/><circle cx="46" cy="40" r="2"/><circle cx="30" cy="44" r="2"/></g>
+</svg>

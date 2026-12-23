@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -123 120 112" width="120" height="112">
+<!-- tools/iso-ciz.py ile üretildi; elle düzenleme. -->
+<polygon points="-52.7,-50.6 9.3,-19.7 9.3,-41.7 -52.7,-72.7" fill="#E3E9EE" stroke="#4A2F24" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="52.7,-41.4 9.3,-19.7 9.3,-41.7 52.7,-63.4" fill="#E3E9EE" stroke="#4A2F24" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="-9.3,-94.3 52.7,-63.4 9.3,-41.7 -52.7,-72.7" fill="#C9D3DA" stroke="#4A2F24" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="18.6" cy="-63.7" rx="14.9" ry="7.5" fill="#4A2F24" stroke="#4A2F24" stroke-width="3"/>
+<ellipse cx="18.6" cy="-63.7" rx="8.8" ry="4.4" fill="#D2495B" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="-18.0" cy="-73.9" rx="16.7" ry="8.3" fill="#4A2F24" stroke="#4A2F24" stroke-width="3"/>
+<path d="M-44.0,-103.9 L-44.0,-73.9 A26,11.700000000000001 0 0 0 8.0,-73.9 L8.0,-103.9 Z" fill="#4A5A86" stroke="#4A2F24" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-8.9,-103.9 L-8.9,-62.9 A26,11.700000000000001 0 0 0 6.0,-73.9 L6.0,-103.9 Z" fill="#3A4870"/>
+<ellipse cx="-18.0" cy="-103.9" rx="26" ry="11.7" fill="#4A5A86" stroke="#4A2F24" stroke-width="4"/>
+<ellipse cx="-18.0" cy="-103.9" rx="20" ry="7" fill="#FFF6E5" stroke="#4A2F24" stroke-width="3"/>
+<path d="M-44.0,-95.9 l-8,-2" stroke="#4A2F24" stroke-width="5" stroke-linecap="round"/>
+<path d="M8.0,-95.9 l8,-2" stroke="#4A2F24" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-93 -50 186 100" width="186" height="100">
+<!-- tools/iso-ciz.py ile üretildi; elle düzenleme. -->
+<ellipse cx="0.0" cy="0.0" rx="85.9" ry="43.0" fill="#4F8E6C" stroke="#4A2F24" stroke-width="3.5"/>
+<ellipse cx="0.0" cy="0.0" rx="73.6" ry="36.8" fill="#FFF6E5" stroke="#4A2F24" stroke-width="3.5"/>
+<ellipse cx="0.0" cy="0.0" rx="59.6" ry="29.8" fill="#6DAE8A" stroke="#4A2F24" stroke-width="3.5"/>
+<ellipse cx="0.0" cy="0.0" rx="31.6" ry="15.8" fill="#FFF6E5" stroke="#4A2F24" stroke-width="3.5"/>
+<ellipse cx="0.0" cy="0.0" rx="19.3" ry="9.6" fill="#FFD97A" stroke="#4A2F24" stroke-width="3.5"/>
+<ellipse cx="32.2" cy="16.1" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="0.0" cy="22.8" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="-32.2" cy="16.1" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="-45.6" cy="0.0" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="-32.2" cy="-16.1" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="-0.0" cy="-22.8" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="32.2" cy="-16.1" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+<ellipse cx="45.6" cy="-0.0" rx="6.1" ry="3.1" fill="#FFD97A" stroke="#4A2F24" stroke-width="2"/>
+</svg>

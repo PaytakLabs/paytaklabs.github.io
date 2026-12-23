@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 20 316 312" width="316" height="312">
+  <!-- Kestane — garson penguen: beyaz önlük, kırmızı papyon, düz şapka. tools/yardimci-ciz.py üretir. -->
+  <defs>
+    <clipPath id="mina-body">
+      <path d="M150,38 C222,38 262,112 262,200 C262,268 214,308 150,308 C86,308 38,268 38,200 C38,112 78,38 150,38 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ayaklar + kanatlar (gövdenin arkasında) -->
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="112" cy="306" rx="31" ry="13" fill="#F2A541"/>
+    <ellipse cx="188" cy="306" rx="31" ry="13" fill="#F2A541"/>
+    <path d="M58,180 C20,188 0,232 14,264 C40,266 60,238 66,206 Z" fill="#4A5A86"/>
+    <path d="M244,180 C272,164 292,132 282,112 C262,116 246,144 236,170 Z" fill="#4A5A86"/>
+  </g>
+
+  <!-- gövde: gölge tonu + kaydırılmış ana renk = sağ altta tek tonlu gölge -->
+  <g clip-path="url(#mina-body)">
+    <rect x="0" y="0" width="300" height="340" fill="#3A4870"/>
+    <path d="M150,38 C222,38 262,112 262,200 C262,268 214,308 150,308 C86,308 38,268 38,200 C38,112 78,38 150,38 Z" fill="#4A5A86" transform="translate(-14,-9)"/>
+    <ellipse cx="156" cy="266" rx="76" ry="58" fill="#EADFCB"/>
+    <ellipse cx="150" cy="262" rx="72" ry="56" fill="#FFFDF7"/>
+    <path d="M150,96 C130,70 72,74 72,138 C72,186 108,214 150,214 C192,214 228,186 228,138 C228,74 170,70 150,96 Z" fill="#FFFDF7"/>
+  </g>
+  <path d="M150,38 C222,38 262,112 262,200 C262,268 214,308 150,308 C86,308 38,268 38,200 C38,112 78,38 150,38 Z" fill="none" stroke="#4A2F24" stroke-width="7"/>
+
+  <!-- beyaz önlük -->
+  <g stroke="#4A2F24" stroke-width="6" stroke-linejoin="round">
+    <path d="M92,232 L208,232 L212,290 Q150,306 88,290 Z" fill="#FFFDF7"/>
+    <path d="M124,256 L176,256 L174,282 Q150,288 126,282 Z" fill="#EADFCB"/>
+  </g>
+
+  <!-- yüz -->
+  <ellipse cx="122" cy="142" rx="14" ry="17" fill="#4A2F24"/>
+  <ellipse cx="178" cy="142" rx="14" ry="17" fill="#4A2F24"/>
+  <circle cx="127" cy="135" r="5.5" fill="#FFFFFF"/><circle cx="117" cy="150" r="2.6" fill="#FFFFFF"/>
+  <circle cx="183" cy="135" r="5.5" fill="#FFFFFF"/><circle cx="173" cy="150" r="2.6" fill="#FFFFFF"/>
+  <ellipse cx="96" cy="172" rx="15" ry="9" fill="#F4A3A8"/>
+  <ellipse cx="204" cy="172" rx="15" ry="9" fill="#F4A3A8"/>
+  <path d="M138,162 Q150,152 162,162 Q150,180 138,162 Z" fill="#F2A541" stroke="#4A2F24" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- papyon -->
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M146,220 L102,200 Q94,222 102,246 Z" fill="#D2495B"/>
+    <path d="M154,220 L198,200 Q206,222 198,246 Z" fill="#D2495B"/>
+    <rect x="137" y="207" width="26" height="27" rx="9" fill="#A93849"/>
+  </g>
+
+  <!-- garson şapkası -->
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104,78 L110,36 Q150,24 190,36 L196,78 Q150,92 104,78 Z" fill="#D2495B"/>
+    <path d="M103,66 Q150,80 197,66 L199,84 Q150,98 101,84 Z" fill="#FFD97A"/>
+  </g>
+
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- San Sebastian cheesecake dilimi, tabakta; üstü yanık. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="40" cy="60" rx="34" ry="11" fill="#FFFDF7"/>
+    <path d="M12,38 L12,56 L58,62 L58,44 Z" fill="#FFE9B0"/>
+    <path d="M58,44 L58,62 L70,48 L70,32 Z" fill="#F5D48A"/>
+    <path d="M12,38 Q34,18 70,32 L58,44 Z" fill="#8A5230"/>
+  </g>
+  <path d="M30,33 Q42,27 54,30" fill="none" stroke="#B5763F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22,48 L44,51" stroke="#F5D48A" stroke-width="4" stroke-linecap="round"/>
+</svg>

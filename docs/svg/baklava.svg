@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Baklava dilimleri, tabakta; üstünde antep fıstığı. -->
+  <g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="40" cy="60" rx="34" ry="11" fill="#FFFDF7"/>
+    <path d="M12,50 L26,30 L40,50 L26,58 Z" fill="#E9B94F"/>
+    <path d="M40,50 L54,30 L68,50 L54,58 Z" fill="#E9B94F"/>
+    <path d="M26,30 L40,14 L54,30 L40,50 Z" fill="#FFD97A"/>
+  </g>
+  <g fill="#6DAE8A" stroke="#4A2F24" stroke-width="2"><circle cx="40" cy="30" r="4"/><circle cx="26" cy="44" r="3.4"/><circle cx="54" cy="44" r="3.4"/></g>
+  <path d="M20,47 L32,47 M48,47 L60,47 M33,29 L47,29" stroke="#A9703F" stroke-width="2.5"/>
+</svg>
