@@ -20,80 +20,124 @@ const YOL = {
 const M = {
   tr: {
     diger: 'English', oyunlar: 'Oyunlar', iletisim: 'İletişim', anasayfa: 'Paytak Labs ana sayfa',
-    tanim: 'Paytak Labs, küçük bir mobil oyun stüdyosu. Oyunlarımız: Penguenin Yağmurlu Kafesi ve Penguen Kakao Kulübesi.',
-    giris: 'Küçük bir mobil oyun stüdyosuyuz. İki oyunumuz var. İkisinde de kafeyi penguenler işletiyor.',
-    git: 'Oyunun sitesine git', oyna: 'Pengueni gezdir, sudan zıplayan balıkları yakala', sayac: 'balık', herkes: 'Herkes geldi!',
-    soz: { kafe: ['Gece uzun, kelimeler az…', 'Köpüğe ne çizelim?', 'Yola çıkmadan bir kahve lütfen.', 'Mırr.'], kulube: ['Hoş geldiniz!', 'Siparişiniz geliyor!', 'Künefe hazır!', 'Bir kakao daha lütfen.'] },
-    selam: 'Merhaba,', imza: 'Paytak Labs', yakinda: 'Android için hazırlanıyor', indir: "Google Play'den indir",
-    sozluk: 'İki yana yalpalayarak yürüyen. Penguen gibi.', tur: 'sıfat',
-    hakkinda: 'Adımız buradan geliyor. Penguenleri de bu yüzden seviyoruz. Oyunlarımız, birkaç dakikalığına bile uğrayabileceğin, internetsiz de oynanan yerler.',
-    yaz: 'Bir hata mı buldun, bir fikrin mi var? Yaz bize.', gizlilik: 'Gizlilik politikası', guncel: 'Son güncelleme',
-    ekranlar: 'Oyundan görüntüler', digerOyun: 'Öteki oyunumuz', yok: 'Bu sayfa başka yöne yürümüş.', don: 'Ana sayfaya dön',
+    tanim: 'Paytak Labs, mobil oyunlar geliştiren bağımsız bir stüdyodur. Oyunlarımız: Penguenin Yağmurlu Kafesi ve Penguen Kakao Kulübesi.',
+    giris: 'Paytak Labs, mobil oyunlar geliştiren bağımsız bir oyun stüdyosudur.',
+    oyunlarimiz: 'Oyunlarımız', git: 'Oyunu incele', oyna: 'Pengueni sürükle, balıkları yakala', sayac: 'balık', herkes: 'balık, bütün penguenler toplandı',
+    soz: { kafe: ['Bir latte alabilir miyim?', 'Hemen hazırlıyorum.', 'Bir Türk kahvesi, lütfen.', 'Miyav.'], kulube: ['Hoş geldiniz!', 'Siparişiniz geliyor.', 'Künefe hazır.', 'Bir sıcak çikolata, lütfen.'] },
+    yakinda: 'Android için hazırlanıyor', indir: "Google Play'den indir",
+    hakkimizda: 'Hakkımızda',
+    hakkinda: ['Kısa molalarda da uzun akşamlarda da oynanabilen, sakin tempolu oyunlar yapıyoruz. Oyunlarımız internet bağlantısı olmadan oynanır ve reklamlar yalnızca oyuncu isterse gösterilir.',
+      'Şu anda ilk iki oyunumuzu Android için yayına hazırlıyoruz.'],
+    yaz: 'Soru, öneri ve hata bildirimlerin için bize <span class="tek">e-posta</span> gönderebilirsin.', gizlilik: 'Gizlilik politikası', guncel: 'Son güncelleme',
+    ekranlar: 'Oyundan görüntüler', ozellikler: 'Oyunun özellikleri', sss: 'Sık sorulan sorular', digerOyun: 'Diğer oyunumuz',
+    bilgi: [['Platform', 'Android'], ['Diller', 'Türkçe, İngilizce'], ['İnternet', 'Oynamak için gerekmez']],
+    yok: 'Sayfa bulunamadı', yokMetin: 'Aradığın sayfa taşınmış veya kaldırılmış olabilir.', don: 'Ana sayfaya dön',
     kafe: {
       ad: 'Penguenin Yağmurlu Kafesi',
-      kisa: 'Dışarıda yağmur, içeride kahve kokusu. Kahveyi demle, köpüğe resim çiz, müdavimlerinle dost ol.',
-      uzun: 'Dışarıda yağmur yağıyor, içeride kahve kokusu var. Sen bu küçük kafenin penguen baristasısın.',
-      ekran: ['Sipariş veren Baykuş', 'Espresso makinesinde kahve', 'Köpüğe çizilen kalp', 'Hazır fincan', 'Karlı günde Tilki', 'Tilki’den gelen mektup', 'Kafenin kedisi Tekir', 'Kafeyi düzenleme ekranı'],
-      baslik: 'Süre yok, can yok, kaybetmek yok',
-      p: ['Çekirdeği öğüt, sütü köpürt, köpüğün üstüne istediğini çiz. Tek parmak yeter. Çizimlerin anı albümünde saklanır.',
-        'Kendi içeceğini yarat, pencere önünde ot yetiştir, kafeni düzenle. Kedinle de vakit geçir, o bir şey istemiyor.',
-        'Reklam aniden çıkmaz; yalnızca sen ek bir ödül istersen açılır.'],
-      kbaslik: 'Müdavimler',
-      kmetin: 'Onlarla dost oldukça posta kutuna el yazısı mektuplar gelir. Mektuplarda kırk yıllık bir sır var.',
-      kisiler: [['owl', 'Baykuş', 'Yorgun.'], ['fox', 'Tilki', 'Yola çıkıyor.'], ['turtle', 'Kaplumbağa', 'Acelesi yok.'], ['cafe_cat_sit', 'Tekir', 'Bir şey istemiyor.']],
+      kisa: 'Küçük bir kafede kahve hazırladığın, süresiz ve sakin bir mobil oyun. Siparişleri adım adım hazırla, köpüğe latte art çiz, müşterilerini tanı.',
+      uzun: 'Kafenin penguen baristası sensin. Siparişleri adım adım hazırlar, köpüğün üstüne latte art çizer ve müşterilerini tanırsın. Dost oldukça sana mektup yazarlar; kasabanın hikâyesi bu mektuplarda ilerler.',
+      ekran: ['Müşterinin siparişini al', 'İçeceği adım adım hazırla', 'Köpüğün üstüne çiz', 'Dostlarından gelen mektupları oku', 'Kafeni düzenle', 'Kafenin kedisiyle ilgilen', 'Dört mevsimi ve özel günleri yaşa', 'Hazır siparişi servis et'],
+      ozellik: [
+        ['Kahveyi kendin hazırla', 'Çekirdeği öğüt, espressoyu demle, sütü köpürt. Latte, Türk kahvesi, salep ve limonata dahil 14 içecek var; yeni tarifler oynadıkça açılır.'],
+        ['Latte art çiz', 'Köpüğün üstüne parmağınla çiz. Şablonları izleyebilir veya serbest çizebilir, beğendiklerini anı albümünde saklayabilirsin.'],
+        ['Mektuplarla ilerleyen hikâye', 'On bir müşterinin her birinin kendi hikâyesi var. 50’den fazla mektup, kasabanın kırk yıllık sırrını yavaş yavaş anlatır.'],
+        ['Acele yok', 'Süre, can veya kaybetme yok. Oyun tek elle ve internetsiz oynanır.'],
+        ['Kafeni düzenle', 'Duvar rengini, ışığı, perdeyi ve süslerin yerini seç. Kafenin kedisiyle ilgilen, pencere önünde nane, lavanta ve papatya yetiştir.'],
+        ['Kendi içeceğini yarat', 'Malzemeleri birleştir, içeceğine ad ver ve menüye ekle. Müşteriler onu sipariş edip yorum yapar.']],
+      gruplar: [['Karakterler', 'Zamanla kasabaya yeni müşteriler de katılır.', [
+        ['owl', 'Baykuş', 'Geceleri roman yazar.'], ['fox', 'Tilki', 'Gezgin fotoğrafçı; gittiği yerlerden kartpostal yollar.'], ['turtle', 'Kaplumbağa', 'Emekli saat ustası.'],
+        ['hedgehog', 'Kirpi', 'Kasabanın kuryesi; şemsiyesini hep unutur.'], ['red_panda', 'Kızıl Panda', 'Mimarlık öğrencisi.'], ['cafe_cat_sit', 'Tekir', 'Kafenin kedisi. Oyunda ona istediğin adı verebilirsin.']]]],
+      sorular: [
+        ['Oyunda reklam var mı?', 'Yalnızca ek bir ödül için reklam izlemeyi seçersen. Kendiliğinden açılan reklam veya banner yok.'],
+        ['Oyun içi satın alma var mı?', 'Evet, isteğe bağlı: reklamsız ödül bileti, tema paketi, ek bir hikâye ve geliştiriciye destek paketi. Ana hikâye için satın alma gerekmez.'],
+        ['İnternetsiz oynanır mı?', 'Evet. İnternet yalnızca ödüllü reklam ve satın alma için gerekir.'],
+        ['Kaydım nerede durur?', 'Telefonunda. Android yedeklemesi açıksa Google hesabına da yedeklenebilir.']],
     },
     kulube: {
       ad: 'Penguen Kakao Kulübesi',
-      kisa: 'Mina, dedesinden karlı bir dağ kulübesi devraldı. Pişir, servis et, kulübeyi dağın en sevilen kafesine dönüştür.',
-      uzun: 'Mina, dedesinden karlı bir dağ kulübesi devraldı. Tozlu, küçük ama sıcacık. Ona yardım et.',
-      ekran: ['Kafenin kalabalık salonu', 'Göl kenarındaki ikinci kulübe', 'Tamamlanmış büyük projeler', 'Dağın tepesindeki gözlemevi'],
-      baslik: 'Tozlu bir kulübeden dağın en sevilen kafesine',
-      p: ['Sıcak kakaodan künefeye, dünyanın dört yanından tarifler aç. Yoğun saatlerde yetiş, servis serini uzat, bahşişleri katla.',
-        'Masaları ve dekorları istediğin gibi yerleştir. Terasını, bahçeni ve göl kenarındaki ikinci kulübeni aç, sonra dağın tepesindeki gözlemevine çık.',
-        'Müdavimlerin hikâyelerini dinle; giderken sana bir armağan bırakırlar. Mina’nın gardırobundan şapka, atkı ve önlük seç.',
-        'Kızak servisi, fener kulesi ve dedenin altın heykeli gibi büyük projeleri tamamla. İnternetsiz oynanır.'],
-      kbaslik: 'Konuklar ve ekip',
-      kmetin: 'Her konuğun huyu başka. Garson Kestane’yi işe al, salonda sana yardım etsin.',
-      kisiler: [['waiter', 'Kestane', 'Garson.'], ['rabbit', 'Tavşan', 'Konuk.'], ['fox', 'Tilki', 'Konuk.'], ['bear', 'Ayı', 'Konuk.']],
+      kisa: 'Karlı bir dağda penguenlerle kafe işlettiğin sakin bir yönetim oyunu. Siparişleri götür, yeni tarifler aç ve kafeni büyüt.',
+      uzun: 'Genç penguen Mina, dedesinden kalan eski kafeyi yeniden açıyor. Ekibin içecekleri ve tatlıları hazırlar; sen siparişleri götürür, mutfağın malzemesini toplar ve kazandığın altınla kafeyi büyütürsün. Kafe zamanla göl kenarına, ardından dağın tepesindeki gözlemevine uzanır.',
+      ekran: ['Dedenin kafesi', 'Göl kenarı kulübesi', 'Dağın tepesindeki gözlemevi', 'Düzenleme ekranı', 'Tarif albümü', 'Kafenin çevresindeki projeler'],
+      ozellik: [
+        ['Kafeni işlet', 'Konuklar masaya oturur ve sipariş verir. Siparişi bekletmeden götürürsen daha çok bahşiş kazanırsın.'],
+        ['Üç mekân', 'Dedenin kafesiyle başlarsın. İlerledikçe göl kenarı kulübesi ve gözlemevi açılır; ikisinin de kendine özel konukları ve tarifleri vardır.'],
+        ['24 tarif', 'Sıcak çikolata, baklava, künefe, kruvasan, tiramisu, mochi ve daha fazlası. Çok sattığın tariflerde ustalaşıp fiyatlarını artırabilirsin.'],
+        ['Kafeni düzenle', 'Masaları, tezgâhı ve dekorları istediğin yere taşı. Dekorlar kafeyi daha sıcak bir yer yapar, bahşişleri artırır.'],
+        ['Müdavimler', 'Altı müdavimin her birinin dört bölümlük bir hikâyesi var. Onları iyi ağırladıkça hikâyeleri ilerler.'],
+        ['Büyük projeler', 'Fener kulesi, teleferik ve kakao çeşmesi gibi yedi projeyi tamamla. Her biri hem çevrede görünür hem de kafeye kalıcı bir katkı sağlar.']],
+      gruplar: [['Ekip', '', [
+        ['mina', 'Mina', 'Dedesinin kafesini yeniden açan genç penguen. Siparişleri masalara o götürür.'], ['barista', 'Fındık', 'Kakao makinesinin başında, sıcak içecekleri hazırlar.'], ['baker', 'Tarçın', 'Fırından sorumlu; kruvasan ve çörekleri pişirir.'],
+        ['cook', 'Badem', 'Ocakta çalışır, salep ve churros gibi tarifleri yapar.'], ['waiter', 'Kestane', 'İşe alabileceğin garson. Boş fincanları toplar, sonra servise de yardım eder.'], ['runner', 'Fıstık', 'İşe alabileceğin mutfak yardımcısı. Malzemeleri depoya taşır.']]],
+      ['Müdavimler', '', [
+        ['regular-ponpon', 'Ponpon', 'Dağdaki her şeyin resmini yapan küçük tavşan.'], ['regular-ruzgar', 'Postacı Rüzgâr', 'Dağın bütün yollarını bilen tilki postacı.'], ['regular-mese', 'Meşe Usta', 'Az konuşan, işinin ehli marangoz.'],
+        ['regular-luna', 'Profesör Luna', 'Geceleri yıldızları sayan gökbilimci.'], ['regular-yosun', 'Yosun Nine', 'Dağdaki herkesin atkısını ören, hiç acele etmeyen örgücü.'], ['regular-yildiz', 'Kızakçı Yıldız', 'Yol hikâyeleri bitmeyen emekli kızakçı.']]]],
+      sorular: [
+        ['Oyun ne zaman çıkacak?', 'Oyun Android için hazırlanıyor. Tarih kesinleşince bu sayfada duyuracağız.'],
+        ['Ücretli mi?', 'Oyun ücretsiz olacak. Oyun içinde gerçek parayla satın alma yok.'],
+        ['Reklam var mı?', 'Yalnız sen istersen, bir ödül karşılığında reklam izlersin. Oyunun tamamı reklam izlemeden oynanabilir.'],
+        ['İnternet gerekir mi?', 'Oynamak için gerekmez. İnternet yalnız ödüllü reklamlar için kullanılır.'],
+        ['Hangi dillerde?', 'Türkçe ve İngilizce.']],
     },
   },
   en: {
     diger: 'Türkçe', oyunlar: 'Games', iletisim: 'Contact', anasayfa: 'Paytak Labs home',
-    tanim: "Paytak Labs is a small mobile game studio. Our games: Penguin's Rainy Café and Cocoa Penguin Lodge.",
-    giris: 'We are a small mobile game studio. We have two games. In both of them, penguins run the café.',
-    git: "Go to the game's site", oyna: 'Walk the penguin and catch the jumping fish', sayac: 'fish', herkes: 'Everyone is here!',
-    soz: { kafe: ['The night is long, words are few…', 'What shall we draw in the foam?', 'One coffee before I hit the road.', 'Purr.'], kulube: ['Welcome in!', 'Your order is on its way!', 'The künefe is ready!', 'One more cocoa, please.'] },
-    selam: 'Hello,', imza: 'Paytak Labs', yakinda: 'Coming to Android', indir: 'Get it on Google Play',
-    sozluk: 'Turkish for someone who waddles. Like a penguin.', tur: 'adjective',
-    hakkinda: 'That is where our name comes from, and why we are fond of penguins. Our games are places you can drop into for a few minutes, even when you are offline.',
-    yaz: 'Found a bug, or have an idea? Write to us.', gizlilik: 'Privacy policy', guncel: 'Last updated',
-    ekranlar: 'Screens from the game', digerOyun: 'Our other game', yok: 'This page waddled off somewhere else.', don: 'Back to the home page',
+    tanim: "Paytak Labs is an independent studio making mobile games. Our games: Penguin's Rainy Café and Cocoa Penguin Lodge.",
+    giris: 'Paytak Labs is an independent studio making mobile games.',
+    oyunlarimiz: 'Our games', git: 'View game', oyna: 'Drag the penguin to catch the fish', sayac: 'fish', herkes: 'fish, all the penguins are here',
+    soz: { kafe: ['Could I have a latte?', "I'll make it right away.", 'A Turkish coffee, please.', 'Meow.'], kulube: ['Welcome!', 'Your order is on its way.', 'The künefe is ready.', 'A hot chocolate, please.'] },
+    yakinda: 'Coming to Android', indir: 'Get it on Google Play',
+    hakkimizda: 'About us',
+    hakkinda: ['We make calm games that suit a short break as well as a long evening. They can be played without an internet connection, and ads are shown only when the player asks for one.',
+      'We are currently preparing our first two games for release on Android.'],
+    yaz: 'For questions, suggestions and bug reports, you can reach us by email.', gizlilik: 'Privacy policy', guncel: 'Last updated',
+    ekranlar: 'Screenshots', ozellikler: 'Features', sss: 'Frequently asked questions', digerOyun: 'Our other game',
+    bilgi: [['Platform', 'Android'], ['Languages', 'Turkish, English'], ['Internet', 'Not needed to play']],
+    yok: 'Page not found', yokMetin: 'The page you are looking for may have been moved or removed.', don: 'Back to the home page',
     kafe: {
       ad: "Penguin's Rainy Café",
-      kisa: 'Rain outside, the smell of coffee inside. Brew a cup, draw in the foam and befriend your regulars.',
-      uzun: "It's raining outside, and it smells of coffee inside. You are the penguin barista of this little café.",
-      ekran: ['Owl placing an order', 'Coffee at the espresso machine', 'A heart drawn in foam', 'A finished cup', 'Fox on a snowy day', 'A letter from Fox', 'The café cat', 'Decorating the café'],
-      baslik: 'No timers, no lives, no losing',
-      p: ['Grind the beans, froth the milk and draw whatever you like on the foam. One thumb is enough. Your drawings are kept in a memory album.',
-        'Create your own drinks, grow herbs on the windowsill and decorate your café. Spend time with your cat, who wants nothing in return.',
-        'Ads never interrupt you. One plays only if you ask for an extra reward.'],
-      kbaslik: 'The regulars',
-      kmetin: 'As you become friends, handwritten letters arrive in your mailbox. They hold a secret forty years old.',
-      kisiler: [['owl', 'Owl', 'Tired.'], ['fox', 'Fox', 'About to hit the road.'], ['turtle', 'Turtle', 'Never in a hurry.'], ['cafe_cat_sit', 'The cat', 'Wants nothing.']],
+      kisa: 'A calm, untimed mobile game about making coffee in a small café. Prepare each order step by step, draw latte art and get to know your customers.',
+      uzun: "You play the café's penguin barista. You prepare each order step by step, draw latte art on the foam and get to know your customers. As you become friends they write you letters, and the town's story unfolds in them.",
+      ekran: ["Take your customer's order", 'Prepare the drink step by step', 'Draw on the foam', 'Read letters from your friends', 'Decorate your café', 'Look after the café cat', 'Enjoy four seasons and special days', 'Serve the finished order'],
+      ozellik: [
+        ['Make every cup yourself', 'Grind the beans, pull the espresso and froth the milk. There are 14 drinks, including latte, Turkish coffee, salep and lemonade, and new recipes unlock as you play.'],
+        ['Draw latte art', 'Draw on the foam with your finger. Follow a pattern or draw freely, and keep your favourites in a memory album.'],
+        ['A story told in letters', 'Each of the eleven customers has a story of their own. More than 50 letters slowly reveal a secret the town has kept for forty years.'],
+        ['No rush', 'There are no timers, no lives and no way to lose. You can play with one hand, and offline.'],
+        ['Make the café your own', 'Choose the wall colour, lighting and curtains, and place the decorations. Look after the café cat and grow mint, lavender and chamomile on the windowsill.'],
+        ['Create your own drinks', 'Combine ingredients, name your drink and add it to the menu. Customers will order it and tell you what they think.']],
+      gruplar: [['Characters', 'New customers arrive over time.', [
+        ['owl', 'Owl', 'Writes novels at night.'], ['fox', 'Fox', 'A travelling photographer who sends postcards from the road.'], ['turtle', 'Turtle', 'A retired clockmaker.'],
+        ['hedgehog', 'Hedgehog', 'The town courier, who always forgets the umbrella.'], ['red_panda', 'Red Panda', 'An architecture student.'], ['cafe_cat_sit', 'Tabby', 'The café cat. You can give it any name you like.']]]],
+      sorular: [
+        ['Are there ads?', 'Only if you choose to watch one for an extra reward. There are no pop-up ads or banners.'],
+        ['Are there in-app purchases?', 'Yes, all optional: a ticket for ad-free rewards, a theme pack, an extra story and a supporter pack. The main story needs no purchase.'],
+        ['Can I play offline?', 'Yes. You only need a connection for reward ads and purchases.'],
+        ['Where is my progress saved?', 'On your phone. If Android backup is on, it may also be backed up to your Google account.']],
     },
     kulube: {
       ad: 'Cocoa Penguin Lodge',
-      kisa: "Mina has inherited her grandpa's lodge on a snowy mountain. Bake, serve and turn it into the best-loved café up there.",
-      uzun: "Mina has inherited her grandpa's lodge high on a snowy mountain. It's dusty and small, but warm at heart. Give her a hand.",
-      ekran: ['The busy café floor', 'The second lodge by the lake', 'Finished big projects', 'The observatory on the mountaintop'],
-      baslik: 'From a dusty lodge to the best-loved café on the mountain',
-      p: ['Unlock recipes from around the world, from hot cocoa to künefe. Keep up with rush hour, build your serving streak and watch the tips grow.',
-        'Arrange tables and decorations your way. Open the terrace, the garden and a second lodge by the lake, then climb to the observatory on the mountaintop.',
-        "Follow your regulars' stories; each one leaves you a gift when they say goodbye. Pick a hat, scarf and apron from Mina's wardrobe.",
-        "Finish big projects: a sleigh service, a lantern tower and Grandpa's golden statue. Plays offline."],
-      kbaslik: 'Guests and crew',
-      kmetin: 'Every guest has their own habits. Hire Chestnut the waiter to help you on the floor.',
-      kisiler: [['waiter', 'Chestnut', 'Waiter.'], ['rabbit', 'Rabbit', 'Guest.'], ['fox', 'Fox', 'Guest.'], ['bear', 'Bear', 'Guest.']],
+      kisa: 'A cozy management game about running a café with penguins on a snowy mountain. Serve orders, unlock new recipes and make the café bigger.',
+      uzun: 'Mina, a young penguin, is reopening the old café her grandpa left her. Your team prepares the drinks and desserts while you serve orders, collect kitchen supplies and spend your coins on making the café bigger. In time you expand to the lakeside, then to the observatory on the mountaintop.',
+      ekran: ["Grandpa's café", 'The lakeside cabin', 'The observatory on the mountaintop', 'Edit mode', 'The recipe album', 'Projects around the café'],
+      ozellik: [
+        ['Run your café', 'Guests take a seat and place their orders. Serve them quickly to earn bigger tips.'],
+        ['Three places to run', "You start in Grandpa's café. Later you open the lakeside cabin and the observatory, each with its own guests and recipes."],
+        ['24 recipes', 'Hot chocolate, baklava, künefe, croissants, tiramisu, mochi and more. Master your best-selling recipes to raise their prices.'],
+        ['Decorate your café', 'Move tables, the counter and decorations wherever you like. Decorations make the café warmer and increase tips.'],
+        ['Regular guests', 'Six regulars each have a story told in four parts. Look after them well and their stories move forward.'],
+        ['Big projects', 'Complete seven projects, including a lantern tower, a cable car and a cocoa fountain. Each one appears around the café and gives it a lasting bonus.']],
+      gruplar: [['The team', '', [
+        ['mina', 'Mina', "The young penguin reopening her grandpa's café. She brings orders to the tables."], ['barista', 'Hazel', 'Runs the cocoa machine and makes the hot drinks.'], ['baker', 'Cinnamon', 'In charge of the oven; bakes croissants and rolls.'],
+        ['cook', 'Almond', 'Works the stove, making recipes such as salep and churros.'], ['waiter', 'Chestnut', 'A waiter you can hire. Clears empty cups and later helps serve.'], ['runner', 'Peanut', 'A kitchen helper you can hire. Brings supplies to storage.']]],
+      ['The regulars', '', [
+        ['regular-ponpon', 'Pompom', 'A little rabbit who draws everything on the mountain.'], ['regular-ruzgar', 'Breeze the Postie', 'A fox who delivers the mail and knows every path on the mountain.'], ['regular-mese', 'Master Oak', 'A skilled carpenter of few words.'],
+        ['regular-luna', 'Professor Luna', 'An astronomer who counts the stars at night.'], ['regular-yosun', 'Granny Moss', "An unhurried knitter who makes everyone's scarves."], ['regular-yildiz', 'Star the Sledder', 'A retired sled puller with plenty of stories from the road.']]]],
+      sorular: [
+        ['When will it be released?', 'The game is in development for Android. We will announce the date on this page.'],
+        ['Is it free?', 'The game will be free, with no in-app purchases.'],
+        ['Are there ads?', 'Ads are shown only if you choose to watch one for a reward. The whole game can be played without them.'],
+        ['Do I need an internet connection?', 'Not to play. A connection is used only for the optional ads.'],
+        ['Which languages are supported?', 'Turkish and English.']],
     },
   },
 }
@@ -208,23 +252,25 @@ for (const d of ['tr', 'en']) {
 <section class="giris" data-herkes="${m.herkes}" data-sayac="${m.sayac}">${ufuk()}<p class="soz">${m.giris}</p><h1 class="logo" aria-label="Paytak Labs">${logo}</h1>
 <div class="oyun-alani" data-r="${r}" data-dost="yavru,mor,yavru,mavi,yavru,mor" aria-hidden="true"><img class="mina" src="${r}svg/paytak.svg" alt="" width="184" height="226" draggable="false"></div>
 <p class="sayac" aria-live="polite"><img src="${r}svg/balik.svg" alt="" width="112" height="70"><b>0</b> <span>${m.oyna}</span></p></section>
-<div id="oyunlar">${izler()}
+<div id="oyunlar">${izler()}<h2 class="bolum">${m.oyunlarimiz}</h2>
 ${['kafe', 'kulube'].map(o => `<section class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h2><a href="${r}${y[o]}">${m[o].ad}</a></h2><p>${m[o].kisa}</p><p class="durum">${m.yakinda}</p><a class="dugme" href="${r}${y[o]}">${m.git}</a></div></section>`).join('\n')}
 </div>
-<section class="deniz posta-yeri" id="iletisim">${deniz()}<div class="mektup"><p class="el">${m.selam}</p><h2>paytak <small>${m.tur}</small></h2><p class="tanim">${m.sozluk}</p><p>${m.hakkinda}</p><p>${m.yaz}</p><a class="posta" href="mailto:${EPOSTA}">${EPOSTA.replace('@', '<wbr>@')}</a><p class="el imza">${m.imza}</p></div></section>
+<section class="deniz posta-yeri" id="iletisim">${deniz()}<div class="studyo"><div><h2>${m.hakkimizda}</h2>${m.hakkinda.map(p => `<p>${p}</p>`).join('')}</div><div><h2>${m.iletisim}</h2><p>${m.yaz}</p><a class="posta" href="mailto:${EPOSTA}">${EPOSTA.replace('@', '<wbr>@')}</a></div></div></section>
 </main>${alt(r, d)}`,
   })
   for (const o of ['kafe', 'kulube']) {
     const g = m[o], diger = o === 'kafe' ? 'kulube' : 'kafe'
-    const ekran = o === 'kafe' ? g.ekran.map((a, i) => [`img/kafe-${i + 1}-${d}.webp`, a, 600, 1067]) : ['kafe', 'gol', `projeler-${d}`, `gozlem-${d}`].map((k, i) => [`img/kulube-${k}.webp`, g.ekran[i], 540, 1055])
+    const ekran = (o === 'kafe' ? [1, 2, 3, 6, 8, 7, 5, 4] : [1, 2, 3, 4, 5, 6]).map((n, i) => [`img/${o}-${n}-${d}.webp`, g.ekran[i]])
     yaz(y[o], d, {
       baslik: `${g.ad} | Paytak Labs`, tanim: g.kisa, sinif: `tanitim ${o}`, karsi: ky[o], resim: o === 'kafe' ? 'img/kafe-paylasim.jpg' : 'img/paylasim.jpg',
       govde: r => `${ust(r, d, ky[o])}
 <main>
 <section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>`}</div></div></section>
-<section class="ekranlar ${o}-e" aria-label="${m.ekranlar}" tabindex="0">${ekran.map(([s, a, w, h], i) => `<img src="${r}${s}" alt="${a}" width="${w}" height="${h}"${i > 3 ? ' loading="lazy"' : ''}>`).join('')}</section>
-<section class="anlat"><h2>${g.baslik}</h2><div>${g.p.map(p => `<p>${p}</p>`).join('')}</div></section>
-<section class="kisiler"><div><h2>${g.kbaslik}</h2><p>${g.kmetin}</p></div><ul>${g.kisiler.map(([k, a, n]) => `<li><span class="yuvarlak"><img src="${r}${o === 'kafe' ? `img/${k}.webp` : `svg/${k}.svg`}" alt="" loading="lazy"></span><b>${a}</b><span>${n}</span></li>`).join('')}</ul></section>
+<dl class="bilgi">${m.bilgi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+<section class="ekranlar ${o}-e" aria-label="${m.ekranlar}" tabindex="0">${ekran.map(([s, a], i) => `<figure><img src="${r}${s}" alt="" width="600" height="1067"${i > 3 ? ' loading="lazy"' : ''}><figcaption>${a}</figcaption></figure>`).join('')}</section>
+<section class="kisim"><h2>${m.ozellikler}</h2><ul class="ozellikler">${g.ozellik.map(([b, p]) => `<li><h3>${b}</h3><p>${p}</p></li>`).join('')}</ul></section>
+${g.gruplar.map(([b, not, k]) => `<section class="kisim"><h2>${b}</h2>${not ? `<p class="not">${not}</p>` : ''}<ul class="kisiler">${k.map(([f, a, n]) => `<li><span class="yuvarlak"><img src="${r}${o === 'kafe' ? `img/${f}.webp` : `svg/${f}.svg`}" alt="" loading="lazy"></span><div><h3>${a}</h3><p>${n}</p></div></li>`).join('')}</ul></section>`).join('\n')}
+<section class="kisim sss"><h2>${m.sss}</h2><dl>${g.sorular.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl></section>
 <section class="deniz son">${deniz()}<p>${m.digerOyun}</p><h2>${m[diger].ad}</h2><a class="dugme" href="${r}${y[diger]}">${m.git}</a></section>
 </main>${alt(r, d)}`,
     })
@@ -237,7 +283,7 @@ ${GIZLI[d][o].map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('\n')}
     })
   }
 }
-yaz('404.html', 'tr', { baslik: 'Paytak Labs', tanim: M.tr.yok, sinif: 'metin', kok: '/', karsi: 'en/', govde: r => `${ust(r, 'tr', 'en/')}<main><h1>${M.tr.yok}</h1><p lang="en">${M.en.yok}</p><p><a href="/">${M.tr.don}</a></p></main>` })
+yaz('404.html', 'tr', { baslik: 'Paytak Labs', tanim: M.tr.yok, sinif: 'metin', kok: '/', karsi: 'en/', govde: r => `${ust(r, 'tr', 'en/')}<main><h1>${M.tr.yok}</h1><p>${M.tr.yokMetin}</p><p lang="en">${M.en.yok}. ${M.en.yokMetin}</p><p><a href="/">${M.tr.don}</a></p></main>` })
 
 const renk = '.c{fill:none;stroke:#20304f;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}.govde,.goz{fill:#20304f}.ak{fill:#fff}.ayak{fill:#f0641e}.alan{fill:none}'
 writeFileSync(join(CIKTI, 'img/simge.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 0 252 252"><style>${renk}</style><rect x="-40" width="252" height="252" rx="56" fill="#ffc52e"/>${HARF.A[1]}</svg>`)

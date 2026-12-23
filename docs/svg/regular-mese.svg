@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" width="240" height="340">
+  <!-- Müşteri: ayı (obur, çok şey ister) Üretici: tools/musteri-ciz.py. Stil: Orman Kulübesi (docs/stil-kilavuzu.md). -->
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="60" cy="92" r="30" fill="#A0704C"/>
+    <circle cx="180" cy="92" r="30" fill="#A0704C"/>
+    <circle cx="60" cy="92" r="14" fill="#E8CFA8" stroke-width="0"/>
+    <circle cx="180" cy="92" r="14" fill="#E8CFA8" stroke-width="0"/>
+    <ellipse cx="84" cy="322" rx="32" ry="14" fill="#84573A"/>
+    <ellipse cx="156" cy="322" rx="32" ry="14" fill="#84573A"/>
+    <path d="M120,190 C190,190 206,250 200,286 C194,320 160,326 120,326 C80,326 46,320 40,286 C34,250 50,190 120,190 Z" fill="#A0704C"/>
+    <ellipse cx="120" cy="280" rx="46" ry="40" fill="#E8CFA8" stroke-width="0"/>
+    <path d="M196,262 C200,300 178,322 140,324 C170,312 188,292 196,262 Z" fill="#84573A" stroke-width="0"/>
+    <ellipse cx="62" cy="262" rx="16" ry="26" fill="#A0704C" transform="rotate(18 62 262)"/>
+    <ellipse cx="178" cy="262" rx="16" ry="26" fill="#A0704C" transform="rotate(-18 178 262)"/>
+    <ellipse cx="120" cy="150" rx="88" ry="72" fill="#A0704C"/>
+    <ellipse cx="120" cy="178" rx="34" ry="26" fill="#E8CFA8" stroke-width="5"/>
+    <path d="M200,160 C196,198 162,220 126,222 C162,208 190,188 200,160 Z" fill="#84573A" stroke-width="0"/>
+  </g>
+  <ellipse cx="92" cy="140" rx="12" ry="15" fill="#4A2F24"/>
+  <ellipse cx="148" cy="140" rx="12" ry="15" fill="#4A2F24"/>
+  <circle cx="96" cy="134" r="4.5" fill="#FFFFFF"/><circle cx="152" cy="134" r="4.5" fill="#FFFFFF"/>
+  <ellipse cx="68" cy="166" rx="14" ry="8" fill="#F4A3A8"/>
+  <ellipse cx="172" cy="166" rx="14" ry="8" fill="#F4A3A8"/>
+  <ellipse cx="120" cy="168" rx="12" ry="8" fill="#4A2F24"/>
+  <path d="M108,184 Q114,192 120,184 Q126,192 132,184" fill="none" stroke="#4A2F24" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#4A2F24" stroke-width="7" stroke-linejoin="round">
+    <path d="M52,206 Q120,236 188,206 L190,228 Q120,260 50,228 Z" fill="#6DAE8A"/>
+    <path d="M150,236 L174,230 L182,276 L158,282 Z" fill="#6DAE8A"/>
+  </g>
+  <path d="M60,222 Q120,248 180,222" fill="none" stroke="#FFF6E5" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#4A2F24" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50,104 Q54,50 120,48 Q186,50 190,104 Q120,84 50,104 Z" fill="#D2495B"/><path d="M48,106 Q120,82 192,106 L190,90 Q120,66 50,90 Z" fill="#FFF6E5"/><circle cx="120" cy="44" r="13" fill="#FFF6E5"/></g><g stroke="#4A2F24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M196,128 L160,102" stroke-width="13"/><path d="M196,128 L160,102" stroke="#F6C44F" stroke-width="6"/></g><g stroke="#4A2F24" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M196,300 L204,226" stroke-width="15"/><path d="M196,300 L204,226" stroke="#C98A55" stroke-width="6"/><path d="M182,206 L230,212 L226,240 L178,234 Z" fill="#A9703F"/></g>
+</svg>

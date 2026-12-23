@@ -160,21 +160,21 @@ if __name__ == "__main__":
     for dil in ("tr", "en"):
         for f in sorted((KAFE / "store/ekran" / dil).glob("*.png")):
             webp(f, f"kafe-{f.stem[0]}-{dil}.webp", 600)
-    for ad in ("kafe", "gol", "projeler-tr", "projeler-en", "gozlem-tr", "gozlem-en"):
-        webp(KULUBE / f"site/{ad}.jpg", f"kulube-{ad}.webp", kalite=86)
+    for f in sorted((KOK / "istem-penguen-kakao-klubesi/gorseller").glob("*.jpg")):  # 1-kafe-tr.jpg -> kulube-1-tr.webp
+        webp(f, f"kulube-{f.stem[0]}-{f.stem[-2:]}.webp", 600, 84)
     Image.open(KAFE / "store/feature_graphic_1024x500.png").convert("RGB").save(D / "img/kafe-paylasim.jpg", quality=85)
     for ad in ("mina", "lodge", "rabbit", "fox", "waiter", "cocoa-cup", "owl", "otter", "turtle", "squirrel", "leopard", "reindeer",
                "bear", "walrus", "barista", "baker", "cook", "runner", "skater", "skater-2", "cocoa-bean",
                "baklava", "kunefe", "croissant", "cinnamon-roll", "marshmallow-cocoa", "salep", "cheesecake", "churros"):
         shutil.copy(KULUBE / f"assets/art/{ad}.svg", D / "svg")
+    for ad in ("ponpon", "ruzgar", "mese", "luna", "yosun", "yildiz"):
+        shutil.copy(KULUBE / f"godot/assets/art/regular-{ad}.svg", D / "svg")
     for ad in ("room", "table", "chair-s", "chair-e", "counter", "counter-back", "cocoa-machine", "oven", "stove", "fireplace", "piano", "bookshelf",
                "armchair", "floor-lamp", "rug-round", "xmas-tree", "plant", "flower-pot", "snow-globe", "milk-churn", "cocoa-grinder", "sugar-jar",
                "flour-mill", "fence-front", "project-bigtree", "project-lantern", "project-sleigh", "project-cablecar", "project-mailbox", "project-grandpa", "project-fountain"):
         shutil.copy(KULUBE / f"assets/art/iso/{ad}.svg", D / "svg")
     manzara()
     kafe_sahnesi()
-    harf_kucult(KAFE / "assets/fonts/Caveat.ttf", "Caveat.woff")
-    shutil.copy(KAFE / "assets/fonts/Caveat-OFL.txt", D / "font/OFL-Caveat.txt")
     for ad in ("Baloo2", "Nunito"):
         harf_kucult(KULUBE / f"assets/fonts/{ad}.ttf", f"{ad}.woff")
         shutil.copy(KULUBE / f"site/OFL-{ad}.txt", D / "font")
