@@ -9,7 +9,23 @@ const buzul = (x, y, w, h, ters = 1) => `<g transform="translate(${x} ${y}) scal
 const kuyruk = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12,0 C-10,-40 -14,-56 -62,-80 C-34,-92 -8,-86 0,-66 C8,-86 34,-92 62,-80 C14,-56 10,-40 12,0Z" fill="#33406f"/></g>`
 const marti = (x, y, s) => `<path d="M${x - 26 * s},${y - 8 * s} q${14 * s},${-14 * s} ${26 * s},${8 * s} q${12 * s},${-22 * s} ${26 * s},${-8 * s}" fill="none" stroke="#7c4a6b" stroke-width="${5 * s}" stroke-linecap="round" stroke-linejoin="round"/>`
 
-export const ufuk = () => `<svg class="ufuk" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+// Telefon icin dikey manzara: olculer genislige bagli, alttan hizali. Logo buz parcasinin ustunde durur (stil.css .logo ile birlikte degisir).
+const dar = () => `<svg class="ufuk dar" viewBox="0 0 780 1200" aria-hidden="true">
+<rect y="-2400" width="780" height="3000" fill="#f98a6c"/>
+${[[860, '#fc9871'], [660, '#ffaa78'], [500, '#ffc085'], [370, '#ffd698']].map(([a, c]) => `<circle cx="390" cy="450" r="${a}" fill="${c}"/>`).join('')}<circle cx="390" cy="450" r="250" fill="#fff3cf"/>
+<g fill="#fff0de" opacity=".75"><path class="bulut" d="M40,196 h170 a22,22 0 0 0 0,-44 h-26 a37,37 0 0 0 -70,-12 a28,28 0 0 0 -48,17 h-26 a20,20 0 0 0 0,39Z"/><path class="bulut b2" d="M590,120 h130 a18,18 0 0 0 0,-36 h-20 a32,32 0 0 0 -60,-10 a25,25 0 0 0 -42,14 h-8 a16,16 0 0 0 0,32Z"/></g>
+<g class="marti">${marti(300, 250, .9)}${marti(362, 224, .65)}${marti(520, 270, .75)}</g>
+<path d="M0,624 L60,570 L170,590 L250,556 L340,592 L430,574 L520,596 L610,560 L780,590 V640 H0Z" fill="#dd8f9c"/>
+<rect y="618" width="780" height="600" fill="#d58fa6"/><rect y="690" width="780" height="500" fill="#c181a8"/>
+<g class="pariltilar" fill="#ffd698"><rect x="270" y="632" width="240" height="8" rx="4"/><rect x="60" y="846" width="150" height="8" rx="4"/><rect x="300" y="862" width="210" height="8" rx="4"/><rect x="600" y="842" width="120" height="8" rx="4"/></g>
+${buzul(84, 650, 330, 330)}${buzul(700, 656, 370, 400, -1)}${buzul(292, 632, 130, 92, -1)}
+<g class="parca"><path d="M14,744 L70,676 L250,662 L430,672 L610,660 L722,680 L768,752 L700,806 L520,796 L330,812 L110,800Z" fill="#fff6ee"/><path d="M14,744 L110,800 L330,812 L520,796 L700,806 L768,752 L756,784 L700,836 L520,824 L330,842 L110,830 L26,778Z" fill="#c9b6dc"/></g>
+<path d="M0,906 L90,892 L200,904 L330,890 L470,906 L610,892 L780,902 V3000 H0Z" fill="#fff6ee"/><path d="M0,906 L90,892 L200,904 L330,890 L470,906 L610,892 L780,902 V918 L610,908 L470,922 L330,906 L200,920 L90,908 L0,922Z" fill="#d9d3ee"/>
+<path d="M60,1010 L190,990 L300,1006 L200,1024Z M470,1120 L610,1102 L740,1118 L620,1136Z" fill="#fbe3d6"/>
+<g class="sirada" style="--s:52s">${pgn(0, 972, 58, 'class="yal"')}${pgn(-56, 974, 40, 'class="yal" style="--g:#8d86a8"')}${pgn(-98, 974, 38, 'class="yal" style="--g:#8d86a8"')}</g>
+</svg>`
+
+export const ufuk = () => `${dar()}<svg class="ufuk genis" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect y="-900" width="1600" height="1800" fill="#f98a6c"/>
 ${[[900, '#fc9871'], [720, '#ffaa78'], [560, '#ffc085'], [420, '#ffd698']].map(([a, c]) => `<circle cx="800" cy="440" r="${a}" fill="${c}"/>`).join('')}<circle class="gunes" cx="800" cy="440" r="292" fill="#fff3cf"/>
 <g fill="#fff0de" opacity=".75"><path class="bulut" d="M120,210 h210 a26,26 0 0 0 0,-52 h-30 a44,44 0 0 0 -84,-14 a34,34 0 0 0 -58,20 h-38 a23,23 0 0 0 0,46Z"/><path class="bulut b2" d="M1230,150 h230 a24,24 0 0 0 0,-48 h-40 a40,40 0 0 0 -76,-12 a32,32 0 0 0 -54,18 h-60 a21,21 0 0 0 0,42Z"/><path class="bulut b2" d="M1130,322 h120 a16,16 0 0 0 0,-32 h-120 a16,16 0 0 0 0,32Z"/><path class="bulut" d="M330,330 h140 a15,15 0 0 0 0,-30 h-140 a15,15 0 0 0 0,30Z"/></g>

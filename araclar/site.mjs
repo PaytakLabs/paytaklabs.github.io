@@ -25,7 +25,7 @@ const YOL = {
 
 const M = {
   tr: {
-    diger: 'English', oyunlar: 'Oyunlar', iletisim: 'İletişim', anasayfa: 'Paytak Labs ana sayfa',
+    diger: 'English', menu: 'Menü', oyunlar: 'Oyunlar', iletisim: 'İletişim', anasayfa: 'Paytak Labs ana sayfa',
     tanim: 'Paytak Labs, mobil oyunlar geliştiren bağımsız bir stüdyodur. Oyunlarımız: Penguenin Yağmurlu Kafesi ve Penguen Kakao Kulübesi.',
     giris: 'Paytak Labs, mobil oyunlar geliştiren bağımsız bir oyun stüdyosudur.',
     oyunlarimiz: 'Oyunlarımız', git: 'Oyunu incele', oyna: 'Pengueni sürükle, balıkları yakala', sayac: 'balık', herkes: 'balık, bütün penguenler toplandı',
@@ -86,7 +86,7 @@ const M = {
     },
   },
   en: {
-    diger: 'Türkçe', oyunlar: 'Games', iletisim: 'Contact', anasayfa: 'Paytak Labs home',
+    diger: 'Türkçe', menu: 'Menu', oyunlar: 'Games', iletisim: 'Contact', anasayfa: 'Paytak Labs home',
     tanim: "Paytak Labs is an independent studio making mobile games. Our games: Penguin's Rainy Café and Cocoa Penguin Lodge.",
     giris: 'Paytak Labs is an independent studio making mobile games.',
     oyunlarimiz: 'Our games', git: 'View game', oyna: 'Drag the penguin to catch the fish', sayac: 'fish', herkes: 'fish, all the penguins are here',
@@ -264,7 +264,7 @@ const sembol = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 // ---------- sayfa parcalari ----------
 const isaret = `<svg class="isaret" viewBox="-6 14 184 226" aria-hidden="true">${HARF.A[1]}</svg>`
 const ust = (r, d, karsi) => `<header><a class="marka" href="${r}${YOL[d].ana || './'}" aria-label="${M[d].anasayfa}">${isaret}<b>Paytak Labs</b></a>
-<nav><a href="${r}${YOL[d].ana}#oyunlar">${M[d].oyunlar}</a>${BASVURU ? `<a href="${r}${YOL[d].test}">${TEST[d].ad}</a>` : ''}<a href="${r}${YOL[d].ana}#iletisim">${M[d].iletisim}</a><a class="dil" href="${r}${karsi || './'}" lang="${d === 'tr' ? 'en' : 'tr'}" hreflang="${d === 'tr' ? 'en' : 'tr'}">${M[d].diger}</a></nav></header>`
+<nav><button class="menu" type="button" aria-expanded="false" aria-controls="menu">${M[d].menu}</button><span class="baglar" id="menu"><a href="${r}${YOL[d].ana}#oyunlar">${M[d].oyunlar}</a>${BASVURU ? `<a href="${r}${YOL[d].test}">${TEST[d].ad}</a>` : ''}<a href="${r}${YOL[d].ana}#iletisim">${M[d].iletisim}</a></span><a class="dil" href="${r}${karsi || './'}" lang="${d === 'tr' ? 'en' : 'tr'}" hreflang="${d === 'tr' ? 'en' : 'tr'}">${M[d].diger}</a></nav></header>`
 const alt = (r, d) => `<footer><span>© 2026 Paytak Labs</span><nav><a href="mailto:${EPOSTA}">${EPOSTA}</a>${SOSYAL.map(([a, l]) => `<a href="${l}">${a}</a>`).join('')}
 ${['kafe', 'kulube'].map(o => `<a href="${r}${YOL[d][o]}${YOL[d].gizli}">${M[d][o].ad}: ${M[d].gizlilik.toLocaleLowerCase(d)}</a>`).join('')}</nav></footer>`
 
@@ -277,7 +277,7 @@ function yaz(yol, d, { baslik, tanim, sinif, govde, karsi, resim = 'img/paylasim
   const html = `<!doctype html>
 <html lang="${d}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffaa78">
 <title>${baslik}</title><meta name="description" content="${temiz(tanim)}">
 ${kok ? '' : `<link rel="canonical" href="${ADRES}/${yol}"><link rel="alternate" hreflang="tr" href="${ADRES}/${tr}"><link rel="alternate" hreflang="en" href="${ADRES}/${en}">
 <meta property="og:title" content="${temiz(baslik)}"><meta property="og:description" content="${temiz(tanim)}"><meta property="og:image" content="${ADRES}/${resim}"><meta property="og:url" content="${ADRES}/${yol}"><meta name="twitter:card" content="summary_large_image">`}

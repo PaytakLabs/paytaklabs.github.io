@@ -6,6 +6,13 @@
   if (ana && tr && !dil && !/^tr/i.test(navigator.language)) location.replace('en/' + location.hash)
   document.querySelector('.dil')?.addEventListener('click', () => { try { localStorage.setItem('dil', tr ? 'en' : 'tr') } catch {} })
 
+  // Telefonda ic sayfalarin menusu
+  const menu = document.querySelector('.menu'), bas = document.querySelector('header')
+  const ac = a => { bas.classList.toggle('acik', a); menu.setAttribute('aria-expanded', a) }
+  menu?.addEventListener('click', () => ac(!bas.classList.contains('acik')))
+  addEventListener('click', e => { if (menu && !e.target.closest('.menu')) ac(false) })
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bas?.classList.contains('acik')) { ac(false); menu.focus() } })
+
   // Logo: dokunulan harf yerinde yalpalar, A penguenleri imlece bakar.
   const logo = document.querySelector('.ana .logo')
   if (logo) setTimeout(() => {
@@ -74,9 +81,9 @@
   if (alan) {
     const giris = alan.parentNode, mina = alan.querySelector('.mina'), kok = alan.dataset.r, dostlar = alan.dataset.dost.split(',')
     const sayi = giris.querySelector('.sayac b'), yazi = giris.querySelector('.sayac span')
-    let G = 0, Y = 0, x = 0, hedef = 0, puan = 0, once = 0, gorunur = false, dogum = 0, tus = 0, yon = 1, yol = 0
+    let G = 0, Y = 0, su = 0, x = 0, hedef = 0, puan = 0, once = 0, gorunur = false, dogum = 0, tus = 0, yon = 1, yol = 0
     const iz = [], kuyruk = [], cekler = []
-    const olc = () => { G = giris.clientWidth; Y = giris.clientHeight }
+    const olc = () => { G = giris.clientWidth; Y = giris.clientHeight; su = matchMedia('(max-width:600px)').matches ? Y - G * .39 : Y * .74 } // su: baliklarin ciktigi kiyi
     const ekle = (ad, sinif) => { const i = new Image(); i.src = `${kok}svg/${ad}.svg`; i.alt = ''; i.className = sinif; alan.append(i); return i }
     const ciz = (e, ex, ey, aci = 0, ters = 1) => { e.style.transform = `translate(${ex}px,${ey}px) translate(-50%,-100%) rotate(${aci}deg) scaleX(${ters})` }
     const taban = () => Y - 58
@@ -105,7 +112,7 @@
         if (n) k.x = kx
         ciz(k.e, k.x, taban() + 4, n ? Math.sin(ist / 15) * 8 : 0)
       })
-      if (!sakin && (dogum -= dt) < 0 && cekler.length < 5) { dogum = .9 + Math.random() * .8; const e = ekle('balik', 'cek'), bx = 40 + Math.random() * (G - 80); cekler.push({ e, x: bx, y: Y * .74, v: -Y * (.62 + Math.random() * .16), vx: (G / 2 - bx) * (.1 + Math.random() * .3) }) }
+      if (!sakin && (dogum -= dt) < 0 && cekler.length < 5) { dogum = .9 + Math.random() * .8; const e = ekle('balik', 'cek'), bx = 40 + Math.random() * (G - 80); cekler.push({ e, x: bx, y: su, v: -Y * (.62 + Math.random() * .16), vx: (G / 2 - bx) * (.1 + Math.random() * .3) }) }
       for (let i = cekler.length; i--;) {
         const c = cekler[i]; c.v += Y * .62 * dt; c.y += c.v * dt; c.x += c.vx * dt; ciz(c.e, c.x, c.y, Math.atan2(c.v, Math.abs(c.vx) + 40) * 57.3 * (c.vx < 0 ? -1 : 1), c.vx < 0 ? 1 : -1)
         const yakin = c.v > 0 && Math.abs(c.x - x) < 58 && c.y > taban() - mina.clientHeight && c.y < taban()
