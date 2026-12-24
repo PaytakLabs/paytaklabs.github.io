@@ -133,6 +133,21 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
 .yuvarlak img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .sss{padding-bottom:clamp(60px,7vw,110px)}.sss dl{grid-template-columns:1fr 1fr}.sss dd{margin:0;max-width:34em}
 .son{text-align:center;padding:clamp(130px,14vw,220px) 16px clamp(90px,9vw,140px)}.son p{font-weight:800}.son h2{font-size:clamp(34px,4.6vw,64px);margin:6px 16px 22px}
+.davet{text-align:center;display:grid;justify-items:center;gap:16px;padding:0 var(--yan)}
+.davet h2{font-size:clamp(34px,4.2vw,60px)}.davet p{max-width:34em;font-size:clamp(18px,1.4vw,21px)}
+/* tester basvurusu */
+.basvuru{width:min(100% - 2*var(--yan),780px);margin:auto;background:#fff;border-radius:clamp(26px,3vw,40px);padding:clamp(24px,4vw,56px);display:grid;gap:30px}
+.test .tepe .yazi{padding:0}.basvuru form{display:grid;gap:22px}
+.alan-kutu{display:grid;gap:6px;align-content:start}.alan-kutu label,legend{font-weight:800}
+.alan-kutu small{font-size:16px;line-height:1.4}
+.alan-kutu :is(input,select,textarea){width:100%;min-height:52px;padding:12px 16px;font:inherit;color:inherit;background:var(--kar);border:2px solid #7c87a0;border-radius:14px}
+textarea{resize:vertical}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:grid}legend{padding:0 0 4px}
+fieldset label,.onay{display:flex;gap:12px;align-items:center;min-height:44px}.onay{align-items:flex-start;line-height:1.45}
+[type=radio],[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--lacivert)}
+.tuzak{position:absolute;left:-9999px}button.dugme{border:0;cursor:pointer;justify-self:start}button:disabled{opacity:.6;cursor:default}
+.hata{font-weight:700;color:#a3260b}.tamam{outline:0}.tamam h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}[hidden]{display:none!important}
+.bilgilendirme{max-width:780px}.bilgilendirme h2{font-size:clamp(28px,3vw,40px)}.bilgilendirme p{margin-top:14px}
 .metin main{max-width:760px;padding:120px 18px 80px;margin:auto;min-height:80vh}
 .metin h1{font-size:clamp(40px,6vw,60px);margin-bottom:14px}.metin h2{font-size:25px;margin:34px 0 8px}
 
@@ -144,6 +159,6 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
  .cam{aspect-ratio:6/5}.ustu{width:128%;max-width:none}.kulube .ustu{margin-left:-28%}
  .kisim ul{grid-template-columns:1fr 1fr}.studyo{grid-template-columns:1fr}.ekranlar{justify-content:flex-start}
 }
-@media(max-width:600px){.kisim ul,.sss dl{grid-template-columns:1fr}.kisim ul.kisiler{gap:20px}.sayac{font-size:15px}header{padding-top:10px}.marka{font-size:19px}}
+@media(max-width:600px){.ikili{grid-template-columns:1fr}.kisim ul,.sss dl{grid-template-columns:1fr}.kisim ul.kisiler{gap:20px}.sayac{font-size:15px}header{padding-top:10px}.marka{font-size:19px}}
 @media(max-width:480px){header nav a:not(.dil){display:none}.ana header nav a{display:inline-flex}.ana .marka{display:none}.ana header{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,.ana .harf{animation:none!important;transition:none!important}.balon.acik{opacity:1}html{scroll-behavior:auto}}

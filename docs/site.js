@@ -48,6 +48,25 @@
     new IntersectionObserver(([g]) => { clearTimeout(saat); if (g.isIntersecting) saat = setTimeout(sonraki, 900) }, { threshold: .4 }).observe(cam)
   }
 
+  // Tester basvurusu: Google Apps Script'e gonderir, ancak kaydedildigi yaniti gelince tesekkur gosterir.
+  const form = document.querySelector('.basvuru form')
+  if (form) {
+    const sec = form.querySelector(`[name=oyun][value="${location.search.slice(1).replace(/\W/g, '')}"]`), dugme = form.querySelector('button'), hata = form.querySelector('.hata')
+    if (sec) sec.checked = true
+    form.addEventListener('submit', async e => {
+      e.preventDefault()
+      const ad = dugme.textContent
+      dugme.disabled = true; dugme.textContent = form.dataset.bekle; hata.hidden = true
+      try {
+        const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))), signal: AbortSignal.timeout(30000) })
+        if (!(await y.json()).tamam) throw 0
+        const t = document.querySelector('.tamam')
+        document.querySelector('.basvuru .yazi').hidden = form.hidden = true; t.hidden = false; t.focus(); t.scrollIntoView({ block: 'center' })
+      } catch { hata.hidden = false }
+      dugme.disabled = false; dugme.textContent = ad
+    })
+  }
+
   // Paytak oyunu: penguen imleci (ya da parmagi, ok tuslarini) izler, denizden ziplayan baligi yakalar; her 3 balikta arkasina bir dost takilir.
   const alan = document.querySelector('.oyun-alani')
   if (alan) {

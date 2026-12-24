@@ -1,6 +1,7 @@
 // Siteyi docs/ icine uretir. Calistir: node araclar/site.mjs
 // Metinler ve linkler bu dosyanin ust kisminda; degistirip yeniden calistirmak yeterli.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { kafe_sahnesi, kulube_sahnesi } from './sahneler.mjs'
@@ -10,11 +11,13 @@ const ADRES = 'https://paytaklabs.github.io' // kendi alan adin olunca burayi de
 const EPOSTA = 'paytaklabs@gmail.com'
 const SOSYAL = [] // ornek: ['Instagram', 'https://instagram.com/...']
 const MAGAZA = { kafe: '', kulube: '' } // Google Play linkleri gelince buraya
+// Tester basvurularini alan Google Apps Script adresi (araclar/basvuru.gs). Bos oldukca form ve baglantilari siteye konmaz.
+const BASVURU = 'https://script.google.com/macros/s/AKfycbyhrJt4JGhxT2v3GExca78kuxUBvRUNca-SwvdFPRHIFx4M5SHUOW_NBpG5AMvB22SPoA/exec'
 const TARIH = { tr: '23 Aralık 2026', en: 'December 23, 2026' }
 
 const YOL = {
-  tr: { ana: '', kafe: 'kafe/', kulube: 'kulube/', gizli: 'gizlilik/' },
-  en: { ana: 'en/', kafe: 'en/cafe/', kulube: 'en/lodge/', gizli: 'privacy/' },
+  tr: { ana: '', kafe: 'kafe/', kulube: 'kulube/', gizli: 'gizlilik/', test: 'test/' },
+  en: { ana: 'en/', kafe: 'en/cafe/', kulube: 'en/lodge/', gizli: 'privacy/', test: 'en/test/' },
 }
 
 const M = {
@@ -142,6 +145,37 @@ const M = {
   },
 }
 
+const TEST = {
+  tr: {
+    ad: 'Tester ol', baslik: 'Oyunlarımızı yayınlanmadan önce dene', kisa: 'Oyunlarımızı yayınlanmadan önce denemek ve görüşlerini paylaşmak istersen test ekibimize başvurabilirsin.',
+    giris: 'Android için hazırladığımız oyunları test edecek oyuncular arıyoruz. Seçilirsen oyunu Google Play üzerinden ücretsiz kurar, birkaç hafta boyunca oynar ve karşılaştığın sorunları bize yazarsın.',
+    isim: 'Adın', eposta: 'E-posta adresin', epostaNot: 'Android telefonunda Google Play için kullandığın adresi yaz; davet bu hesaba tanımlanır.',
+    yas: 'Yaş aralığın', yasNot: 'Başvurular 18 yaş ve üzeri içindir.', sec: 'Seç', telefon: 'Telefonunun modeli', telefonNot: 'Örneğin Samsung Galaxy A54',
+    oyun: 'Hangi oyunu test etmek istersin?', ikisi: 'İkisini de', neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
+    onay: 'Bilgilerimin aşağıda anlatıldığı şekilde test başvurusu için kullanılmasını kabul ediyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
+    tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese e-postayla göndereceğiz.',
+    hata: 'Başvurun gönderilemedi. İnternet bağlantını kontrol edip yeniden dene. Sorun sürerse bize e-posta yaz:',
+    bilgiBaslik: 'Bilgilerin nasıl kullanılır?',
+    bilgi: ['Bu formdaki bilgileri yalnızca test katılımcılarını seçmek, davet göndermek ve test hakkında seninle iletişim kurmak için kullanırız. Reklam için kullanmayız ve satmayız.',
+      'Başvurular Paytak Labs’ın Google hesabındaki, herkese açık olmayan bir tabloda saklanır. Seçilirsen e-posta adresin, davet için Google Play’in test listesine eklenir.',
+      'Test süreci bittiğinde başvuruları sileriz. Daha önce silinmesini istersen bize e-posta göndermen yeterli:'],
+  },
+  en: {
+    ad: 'Become a tester', baslik: 'Try our games before release', kisa: 'If you would like to try our games before release and share your feedback, you can apply to join our test team.',
+    giris: 'We are looking for players to test the games we are preparing for Android. If selected, you install the game free of charge through Google Play, play it over a few weeks and tell us about any problems you find.',
+    isim: 'Your name', eposta: 'Your email address', epostaNot: 'Use the address you use for Google Play on your Android phone; the invitation is linked to that account.',
+    yas: 'Your age group', yasNot: 'You must be 18 or older to apply.', sec: 'Select', telefon: 'Your phone model', telefonNot: 'For example, Samsung Galaxy A54',
+    oyun: 'Which game would you like to test?', ikisi: 'Both', neden: 'Why would you like to be a tester?', nedenNot: 'You can mention any testing experience or similar games you play.',
+    onay: 'I agree to my information being used for this test application as described below.', gonder: 'Send application', bekle: 'Sending',
+    tamam: 'We have received your application', tamamMetin: 'Thank you. If you are selected, we will send the test invitation to the email address you entered.',
+    hata: 'Your application could not be sent. Check your internet connection and try again. If the problem continues, email us:',
+    bilgiBaslik: 'How is your information used?',
+    bilgi: ['We use the information in this form only to select testers, send invitations and contact you about the test. We do not use it for advertising or sell it.',
+      "Applications are stored in a private spreadsheet in Paytak Labs' Google account. If you are selected, your email address is added to the test list on Google Play so you can be invited.",
+      'We delete applications when testing ends. If you would like yours deleted sooner, just email us:'],
+  },
+}
+
 const REKLAM = 'https://policies.google.com/technologies/partner-sites'
 const GIZLI = {
   tr: {
@@ -213,10 +247,12 @@ const sembol = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 // ---------- sayfa parcalari ----------
 const isaret = `<svg class="isaret" viewBox="-6 14 184 226" aria-hidden="true">${HARF.A[1]}</svg>`
 const ust = (r, d, karsi) => `<header><a class="marka" href="${r}${YOL[d].ana || './'}" aria-label="${M[d].anasayfa}">${isaret}<b>Paytak Labs</b></a>
-<nav><a href="${r}${YOL[d].ana}#oyunlar">${M[d].oyunlar}</a><a href="${r}${YOL[d].ana}#iletisim">${M[d].iletisim}</a><a class="dil" href="${r}${karsi || './'}" lang="${d === 'tr' ? 'en' : 'tr'}" hreflang="${d === 'tr' ? 'en' : 'tr'}">${M[d].diger}</a></nav></header>`
+<nav><a href="${r}${YOL[d].ana}#oyunlar">${M[d].oyunlar}</a>${BASVURU ? `<a href="${r}${YOL[d].test}">${TEST[d].ad}</a>` : ''}<a href="${r}${YOL[d].ana}#iletisim">${M[d].iletisim}</a><a class="dil" href="${r}${karsi || './'}" lang="${d === 'tr' ? 'en' : 'tr'}" hreflang="${d === 'tr' ? 'en' : 'tr'}">${M[d].diger}</a></nav></header>`
 const alt = (r, d) => `<footer><span>© 2026 Paytak Labs</span><nav><a href="mailto:${EPOSTA}">${EPOSTA}</a>${SOSYAL.map(([a, l]) => `<a href="${l}">${a}</a>`).join('')}
 ${['kafe', 'kulube'].map(o => `<a href="${r}${YOL[d][o]}${YOL[d].gizli}">${M[d][o].ad}: ${M[d].gizlilik.toLocaleLowerCase(d)}</a>`).join('')}</nav></footer>`
 
+// Dosya degisince adresi de degisir; tarayici eski kopyayi kullanmaz.
+const surum = f => '?' + createHash('md5').update(readFileSync(join(CIKTI, f))).digest('hex').slice(0, 8)
 function yaz(yol, d, { baslik, tanim, sinif, govde, karsi, resim = 'img/paylasim.jpg', kok }) {
   const r = kok ?? '../'.repeat(yol.split('/').length - 1), dosya = yol.endsWith('.html') ? yol : yol + 'index.html'
   const temiz = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -229,12 +265,12 @@ function yaz(yol, d, { baslik, tanim, sinif, govde, karsi, resim = 'img/paylasim
 ${kok ? '' : `<link rel="canonical" href="${ADRES}/${yol}"><link rel="alternate" hreflang="tr" href="${ADRES}/${tr}"><link rel="alternate" hreflang="en" href="${ADRES}/${en}">
 <meta property="og:title" content="${temiz(baslik)}"><meta property="og:description" content="${temiz(tanim)}"><meta property="og:image" content="${ADRES}/${resim}"><meta property="og:url" content="${ADRES}/${yol}"><meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="${r}img/simge.svg" type="image/svg+xml"><link rel="preload" href="${r}font/Baloo2.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="${r}stil.css">
+<link rel="stylesheet" href="${r}stil.css${surum('stil.css')}">
 </head>
 <body class="${sinif}">
 ${sembol}
 ${govde(r)}
-<script src="${r}site.js"></script>
+<script src="${r}site.js${surum('site.js')}"></script>
 </body>
 </html>
 `
@@ -254,6 +290,7 @@ for (const d of ['tr', 'en']) {
 <p class="sayac" aria-live="polite"><img src="${r}svg/balik.svg" alt="" width="112" height="70"><b>0</b> <span>${m.oyna}</span></p></section>
 <div id="oyunlar">${izler()}<h2 class="bolum">${m.oyunlarimiz}</h2>
 ${['kafe', 'kulube'].map(o => `<section class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h2><a href="${r}${y[o]}">${m[o].ad}</a></h2><p>${m[o].kisa}</p><p class="durum">${m.yakinda}</p><a class="dugme" href="${r}${y[o]}">${m.git}</a></div></section>`).join('\n')}
+${BASVURU ? `<section class="davet"><h2>${TEST[d].baslik}</h2><p>${TEST[d].kisa}</p><a class="dugme" href="${r}${y.test}">${TEST[d].ad}</a></section>` : ''}
 </div>
 <section class="deniz posta-yeri" id="iletisim">${deniz()}<div class="studyo"><div><h2>${m.hakkimizda}</h2>${m.hakkinda.map(p => `<p>${p}</p>`).join('')}</div><div><h2>${m.iletisim}</h2><p>${m.yaz}</p><a class="posta" href="mailto:${EPOSTA}">${EPOSTA.replace('@', '<wbr>@')}</a></div></div></section>
 </main>${alt(r, d)}`,
@@ -265,7 +302,7 @@ ${['kafe', 'kulube'].map(o => `<section class="oyun ${o}">${sahne(o, r, m)}<div 
       baslik: `${g.ad} | Paytak Labs`, tanim: g.kisa, sinif: `tanitim ${o}`, karsi: ky[o], resim: o === 'kafe' ? 'img/kafe-paylasim.jpg' : 'img/paylasim.jpg',
       govde: r => `${ust(r, d, ky[o])}
 <main>
-<section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>`}</div></div></section>
+<section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>${BASVURU ? `<a class="dugme" href="${r}${y.test}?${o}">${TEST[d].ad}</a>` : ''}`}</div></div></section>
 <dl class="bilgi">${m.bilgi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <section class="ekranlar ${o}-e" aria-label="${m.ekranlar}" tabindex="0">${ekran.map(([s, a], i) => `<figure><img src="${r}${s}" alt="" width="600" height="1067"${i > 3 ? ' loading="lazy"' : ''}><figcaption>${a}</figcaption></figure>`).join('')}</section>
 <section class="kisim"><h2>${m.ozellikler}</h2><ul class="ozellikler">${g.ozellik.map(([b, p]) => `<li><h3>${b}</h3><p>${p}</p></li>`).join('')}</ul></section>
@@ -282,6 +319,27 @@ ${GIZLI[d][o].map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('\n')}
 <h2>${m.iletisim}</h2><p><a href="mailto:${EPOSTA}">${EPOSTA}</a></p></main>${alt(r, d)}`,
     })
   }
+  if (BASVURU) {
+    const t = TEST[d], alan = (ad, etiket, ic, not) => `<div class="alan-kutu"><label for="${ad}">${etiket}</label>${ic}${not ? `<small id="${ad}-not">${not}</small>` : ''}</div>`
+    const posta = `<a href="mailto:${EPOSTA}">${EPOSTA}</a>`
+    yaz(y.test, d, {
+      baslik: `${t.ad} | Paytak Labs`, tanim: t.kisa, sinif: 'test', karsi: ky.test,
+      govde: r => `${ust(r, d, ky.test)}
+<main><section class="tepe">${ufuk()}<div class="basvuru"><div class="yazi"><h1>${t.baslik}</h1><p>${t.giris}</p></div>
+<form action="${BASVURU}" method="post" data-bekle="${t.bekle}">
+${alan('isim', t.isim, '<input id="isim" name="isim" autocomplete="name" required maxlength="80">')}
+${alan('eposta', t.eposta, '<input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="120" aria-describedby="eposta-not">', t.epostaNot)}
+<div class="ikili">${alan('yas', t.yas, `<select id="yas" name="yas" required aria-describedby="yas-not"><option value="">${t.sec}</option>${['18-24', '25-34', '35-44', '45+'].map(a => `<option>${a}</option>`).join('')}</select>`, t.yasNot)}
+${alan('telefon', t.telefon, '<input id="telefon" name="telefon" required maxlength="80" aria-describedby="telefon-not">', t.telefonNot)}</div>
+<fieldset><legend>${t.oyun}</legend>${[['kafe', m.kafe.ad], ['kulube', m.kulube.ad], ['ikisi', t.ikisi]].map(([k, a]) => `<label><input type="radio" name="oyun" value="${k}" required${k === 'ikisi' ? ' checked' : ''}> ${a}</label>`).join('')}</fieldset>
+${alan('neden', t.neden, '<textarea id="neden" name="neden" rows="4" required maxlength="1000" aria-describedby="neden-not"></textarea>', t.nedenNot)}
+<label class="tuzak" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="dil" value="${d}">
+<label class="onay"><input type="checkbox" name="onay" value="evet" required><span>${t.onay}</span></label>
+<button class="dugme">${t.gonder}</button><p class="hata" role="alert" hidden>${t.hata} ${posta}</p></form>
+<div class="tamam" tabindex="-1" hidden><h2>${t.tamam}</h2><p>${t.tamamMetin}</p></div></div></section>
+<section class="kisim bilgilendirme"><h2>${t.bilgiBaslik}</h2>${t.bilgi.map((p, i) => `<p>${p}${i === 2 ? ` ${posta}` : ''}</p>`).join('')}</section></main>${alt(r, d)}`,
+    })
+  }
 }
 yaz('404.html', 'tr', { baslik: 'Paytak Labs', tanim: M.tr.yok, sinif: 'metin', kok: '/', karsi: 'en/', govde: r => `${ust(r, 'tr', 'en/')}<main><h1>${M.tr.yok}</h1><p>${M.tr.yokMetin}</p><p lang="en">${M.en.yok}. ${M.en.yokMetin}</p><p><a href="/">${M.tr.don}</a></p></main>` })
 
@@ -292,5 +350,5 @@ writeFileSync(join(CIKTI, 'svg/balik.svg'), `<svg xmlns="http://www.w3.org/2000/
 writeFileSync(join(CIKTI, 'img/logo.svg'), satir('PAYTAK', 'l').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/(<svg[^>]*>)/, `$1<style>${renk}</style>`))
 writeFileSync(join(CIKTI, '.nojekyll'), '')
 writeFileSync(join(CIKTI, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ADRES}/sitemap.xml\n`)
-writeFileSync(join(CIKTI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(YOL).flatMap(y => [y.ana, y.kafe, y.kulube, y.kafe + y.gizli, y.kulube + y.gizli]).map(u => `<url><loc>${ADRES}/${u}</loc></url>`).join('')}</urlset>\n`)
+writeFileSync(join(CIKTI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(YOL).flatMap(y => [y.ana, y.kafe, y.kulube, y.kafe + y.gizli, y.kulube + y.gizli, ...(BASVURU ? [y.test] : [])]).map(u => `<url><loc>${ADRES}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site docs/ klasorune yazildi.')
