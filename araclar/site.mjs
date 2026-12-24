@@ -157,7 +157,7 @@ const TEST = {
     platform: 'Hangi telefonu kullanıyorsun?', platformNot: 'Testler şimdilik yalnızca Android’de yapılıyor. iPhone kullanıyorsan başvurunu kaydederiz; iPhone testi açılırsa sana yazarız.',
     oyun: 'Hangi oyunu test etmek istersin?', ikisi: 'İkisini de', neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
     okudum: a => `${a('Aydınlatma metnini')} okudum.`, onay: 'Bilgilerimin, Google’ın yurt dışındaki sunucularında saklanması amacıyla yurt dışına aktarılmasına açık rıza veriyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
-    tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese <span class="tek">e-postayla</span> göndereceğiz.',
+    tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese <span class="tek">e-postayla</span> göndereceğiz. Sana bir onay <span class="tek">e-postası</span> da gönderiyoruz; göremezsen spam klasörüne bak ve <span class="tek">e-postayı</span> “Spam değil” olarak işaretle.',
     hata: 'Başvurun gönderilemedi. İnternet bağlantını kontrol edip yeniden dene. Sorun sürerse bize e-posta yaz:',
     kvkkAd: 'Aydınlatma metni', kvkkAlt: 'Test başvurusu',
     kvkk: [
@@ -178,7 +178,7 @@ const TEST = {
     platform: 'Which phone do you use?', platformNot: 'Testing is currently on Android only. If you use an iPhone, we will keep your application and write to you if an iPhone test opens.',
     oyun: 'Which game would you like to test?', ikisi: 'Both', neden: 'Why would you like to be a tester?', nedenNot: 'You can mention any testing experience or similar games you play.',
     okudum: a => `I have read the ${a('privacy notice')}.`, onay: 'I give my explicit consent to my information being transferred abroad so that it can be stored on Google servers outside Türkiye.', gonder: 'Send application', bekle: 'Sending',
-    tamam: 'We have received your application', tamamMetin: 'Thank you. If you are selected, we will send the test invitation to the email address you entered.',
+    tamam: 'We have received your application', tamamMetin: 'Thank you. If you are selected, we will send the test invitation to the email address you entered. We also send a confirmation email; if you cannot see it, check your spam folder and mark it as “Not spam”.',
     hata: 'Your application could not be sent. Check your internet connection and try again. If the problem continues, email us:',
     kvkkAd: 'Privacy notice', kvkkAlt: 'Tester application',
     kvkk: [

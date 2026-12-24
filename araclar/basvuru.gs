@@ -8,17 +8,17 @@
 const ALANLAR = { isim: 80, eposta: 120, yas: 5, telefon: 80, oyun: 6, neden: 1000, dil: 2 }
 const BASLIK = ['Tarih', 'Ad', 'E-posta', 'Yaş', 'Telefon', 'Oyun', 'Neden', 'Dil', 'Durum']
 const EN_COK = 2000 // tablo bu kadar satira ulasinca yeni basvuru alinmaz
-const EPOSTA = 'paytaklabs@gmail.com' // bildirimler buraya gelir, basvuranin yaniti da buraya gider
+const EPOSTA = 'paytaklabs@gmail.com' // bildirimler buraya gelir; betik de bu hesapta olmali
 const OYUNLAR = { kafe: 'Penguenin Yağmurlu Kafesi', kulube: 'Penguen Kakao Kulübesi', ikisi: 'İki oyun' }
 // Formda yazilanlar e-postaya konmaz: baskasinin adresini yazan biri ona mesaj gonderemesin.
 const ONAY = {
-  tr: ['Başvurunu aldık', 'Merhaba,\n\nPaytak Labs test başvurun bize ulaştı. Seçilirsen test davetini bu adrese göndereceğiz.\n\nBaşvurunun silinmesini istersen veya bu başvuruyu sen yapmadıysan bu e-postayı yanıtlaman yeterli.\n\nPaytak Labs\nhttps://paytaklabs.github.io'],
-  en: ['We have received your application', 'Hello,\n\nWe have received your Paytak Labs tester application. If you are selected, we will send the test invitation to this address.\n\nIf you would like your application deleted, or if you did not make this application, just reply to this email.\n\nPaytak Labs\nhttps://paytaklabs.github.io/en/'],
+  tr: ['Paytak Labs test başvurun', 'Merhaba,\n\nPaytak Labs test başvurun bize ulaştı. Seçilirsen test davetini bu adrese göndereceğiz.\n\nBaşvurunun silinmesini istersen veya bu başvuruyu sen yapmadıysan bu e-postayı yanıtlaman yeterli.\n\nPaytak Labs'],
+  en: ['Your Paytak Labs tester application', 'Hello,\n\nWe have received your Paytak Labs tester application. If you are selected, we will send the test invitation to this address.\n\nIf you would like your application deleted, or if you did not make this application, just reply to this email.\n\nPaytak Labs'],
 }
 
 // E-posta gitmezse (gunluk sinir, izin eksigi) basvuru yine gecerlidir; hata Yurutmeler ekraninda gorunur.
 function postala(kime, konu, metin) {
-  try { MailApp.sendEmail(kime, konu, metin, { name: 'Paytak Labs', replyTo: EPOSTA }) } catch (h) { console.error('E-posta gonderilemedi: ' + h) }
+  try { MailApp.sendEmail(kime, konu, metin, { name: 'Paytak Labs' }) } catch (h) { console.error('E-posta gonderilemedi: ' + h) }
 }
 
 // Betik baska bir hesaptaysa basvurana yazilmaz; yoksa o hesabin adresi gonderen olarak gorunur.
