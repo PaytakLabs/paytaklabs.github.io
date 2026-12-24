@@ -139,7 +139,7 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
 .basvuru{width:min(100% - 2*var(--yan),780px);margin:auto;background:#fff;border-radius:clamp(26px,3vw,40px);padding:clamp(24px,4vw,56px);display:grid;gap:30px}
 .test .tepe .yazi{padding:0}.basvuru form{display:grid;gap:22px}
 .alan-kutu{display:grid;gap:6px;align-content:start}.alan-kutu label,legend{font-weight:800}
-.alan-kutu small{font-size:16px;line-height:1.4}
+.alan-kutu small,fieldset small{font-size:16px;line-height:1.4}
 .alan-kutu :is(input,select,textarea){width:100%;min-height:52px;padding:12px 16px;font:inherit;color:inherit;background:var(--kar);border:2px solid #7c87a0;border-radius:14px}
 textarea{resize:vertical}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 fieldset{border:0;margin:0;padding:0;display:grid}legend{padding:0 0 4px}
@@ -147,7 +147,7 @@ fieldset label,.onay{display:flex;gap:12px;align-items:center;min-height:44px}.o
 [type=radio],[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--lacivert)}
 .tuzak{position:absolute;left:-9999px}button.dugme{border:0;cursor:pointer;justify-self:start}button:disabled{opacity:.6;cursor:default}
 .hata{font-weight:700;color:#a3260b}.tamam{outline:0}.tamam h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}[hidden]{display:none!important}
-.bilgilendirme{max-width:780px}.bilgilendirme h2{font-size:clamp(28px,3vw,40px)}.bilgilendirme p{margin-top:14px}
+.test .tepe{padding-bottom:clamp(60px,8vw,120px)}
 .metin main{max-width:760px;padding:120px 18px 80px;margin:auto;min-height:80vh}
 .metin h1{font-size:clamp(40px,6vw,60px);margin-bottom:14px}.metin h2{font-size:25px;margin:34px 0 8px}
 

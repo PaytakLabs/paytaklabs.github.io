@@ -13,11 +13,14 @@ const SOSYAL = [] // ornek: ['Instagram', 'https://instagram.com/...']
 const MAGAZA = { kafe: '', kulube: '' } // Google Play linkleri gelince buraya
 // Tester basvurularini alan Google Apps Script adresi (araclar/basvuru.gs). Bos oldukca form ve baglantilari siteye konmaz.
 const BASVURU = 'https://script.google.com/macros/s/AKfycbyhrJt4JGhxT2v3GExca78kuxUBvRUNca-SwvdFPRHIFx4M5SHUOW_NBpG5AMvB22SPoA/exec'
+const KVKK_TARIH = { tr: '24 Aralık 2026', en: 'December 24, 2026' }
+// KVKK aydinlatma metninde gorunen veri sorumlusu
+const SORUMLU = { tr: 'Paytak Labs', en: 'Paytak Labs' }
 const TARIH = { tr: '23 Aralık 2026', en: 'December 23, 2026' }
 
 const YOL = {
-  tr: { ana: '', kafe: 'kafe/', kulube: 'kulube/', gizli: 'gizlilik/', test: 'test/' },
-  en: { ana: 'en/', kafe: 'en/cafe/', kulube: 'en/lodge/', gizli: 'privacy/', test: 'en/test/' },
+  tr: { ana: '', kafe: 'kafe/', kulube: 'kulube/', gizli: 'gizlilik/', test: 'test/', kvkk: 'test/aydinlatma/' },
+  en: { ana: 'en/', kafe: 'en/cafe/', kulube: 'en/lodge/', gizli: 'privacy/', test: 'en/test/', kvkk: 'en/test/privacy/' },
 }
 
 const M = {
@@ -149,30 +152,44 @@ const TEST = {
   tr: {
     ad: 'Tester ol', baslik: 'Oyunlarımızı yayınlanmadan önce dene', kisa: 'Oyunlarımızı yayınlanmadan önce denemek ve görüşlerini paylaşmak istersen test ekibimize başvurabilirsin.',
     giris: 'Android için hazırladığımız oyunları test edecek oyuncular arıyoruz. Seçilirsen oyunu Google Play üzerinden ücretsiz kurar, birkaç hafta boyunca oynar ve karşılaştığın sorunları bize yazarsın.',
-    isim: 'Adın', eposta: 'E-posta adresin', epostaNot: 'Android telefonunda Google Play için kullandığın adresi yaz; davet bu hesaba tanımlanır.',
-    yas: 'Yaş aralığın', yasNot: 'Başvurular 18 yaş ve üzeri içindir.', sec: 'Seç', telefon: 'Telefonunun modeli', telefonNot: 'Örneğin Samsung Galaxy A54',
+    isim: 'Adın', eposta: 'E-posta adresin', epostaNot: 'Android kullanıyorsan Google Play hesabının adresini yaz; davet bu hesaba tanımlanır.',
+    yas: 'Yaş aralığın', yasNot: 'Başvurular 18 yaş ve üzeri içindir.', sec: 'Seç', telefon: 'Telefonunun modeli', telefonNot: 'Örneğin Samsung Galaxy A54 veya iPhone 14',
+    platform: 'Hangi telefonu kullanıyorsun?', platformNot: 'Testler şimdilik yalnızca Android’de yapılıyor. iPhone kullanıyorsan başvurunu kaydederiz; iPhone testi açılırsa sana yazarız.',
     oyun: 'Hangi oyunu test etmek istersin?', ikisi: 'İkisini de', neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
-    onay: 'Bilgilerimin aşağıda anlatıldığı şekilde test başvurusu için kullanılmasını kabul ediyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
+    okudum: a => `${a('Aydınlatma metnini')} okudum.`, onay: 'Bilgilerimin, Google’ın yurt dışındaki sunucularında saklanması amacıyla yurt dışına aktarılmasına açık rıza veriyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
     tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese e-postayla göndereceğiz.',
     hata: 'Başvurun gönderilemedi. İnternet bağlantını kontrol edip yeniden dene. Sorun sürerse bize e-posta yaz:',
-    bilgiBaslik: 'Bilgilerin nasıl kullanılır?',
-    bilgi: ['Bu formdaki bilgileri yalnızca test katılımcılarını seçmek, davet göndermek ve test hakkında seninle iletişim kurmak için kullanırız. Reklam için kullanmayız ve satmayız.',
-      'Başvurular Paytak Labs’ın Google hesabındaki, herkese açık olmayan bir tabloda saklanır. Seçilirsen e-posta adresin, davet için Google Play’in test listesine eklenir.',
-      'Test süreci bittiğinde başvuruları sileriz. Daha önce silinmesini istersen bize e-posta göndermen yeterli:'],
+    kvkkAd: 'Aydınlatma metni', kvkkAlt: 'Test başvurusu',
+    kvkk: [
+      ['Veri sorumlusu', `Başvuru formundaki kişisel verilerin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu olarak ${SORUMLU.tr} tarafından işlenir. Bize ${EPOSTA} adresinden ulaşabilirsin.`],
+      ['Hangi verileri topluyoruz?', 'Adın, e-posta adresin, yaş aralığın, telefonunun türü ve modeli, test etmek istediğin oyun, başvuru nedenin, başvuru dilin ve başvuru tarihin. Sağlık, inanç veya siyasi görüş gibi özel nitelikli bilgiler istemiyoruz; lütfen bunları forma yazma.'],
+      ['Verilerini hangi amaçla kullanıyoruz?', 'Başvurunu değerlendirmek, test katılımcılarını seçmek, test daveti göndermek ve test süresince seninle iletişim kurmak için. Verilerini reklam için kullanmayız ve satmayız.'],
+      ['Verilerini nasıl topluyoruz, hukuki sebebi nedir?', 'Verilerini internet sitemizdeki form aracılığıyla, senin doldurmanla elektronik ortamda topluyoruz. Hukuki sebep, talebin üzerine test katılımının kurulması ve yürütülmesi için veri işlemenin gerekli olmasıdır (KVKK madde 5/2-c). Yurt dışına aktarım için ayrıca açık rızanı alırız (KVKK madde 9/6-a).'],
+      ['Verilerini kimlere aktarıyoruz?', 'Başvurular, Paytak Labs’ın Google hesabındaki, herkese açık olmayan bir Google E-Tablosunda saklanır. Seçilirsen e-posta adresin, davet için Google Play’in test listesine eklenir. Google’ın sunucuları yurt dışında bulunabileceği için bu saklama yurt dışına aktarım sayılır. Verilerin aktarıldığı ülkede Türkiye’deki kadar koruma bulunmayabilir ve haklarını orada kullanman daha zor olabilir. Verilerini bunun dışında, kanunen zorunlu olmadıkça kimseyle paylaşmayız.'],
+      ['Verilerini ne kadar saklıyoruz?', 'Test süreci bittiğinde başvuruları sileriz. Daha önce silinmesini istersen veya açık rızanı geri alırsan başvurunu daha erken sileriz.'],
+      ['Hakların', 'KVKK madde 11’e göre verilerinin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı kişileri bilme, eksik veya yanlış verilerin düzeltilmesini isteme, verilerinin silinmesini veya yok edilmesini isteme, düzeltme ve silme işlemlerinin verilerin aktarıldığı kişilere bildirilmesini isteme, yalnızca otomatik sistemlerle yapılan analiz sonucunda aleyhine çıkan bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğrarsan zararının giderilmesini isteme hakkın var.'],
+      ['Nasıl başvurabilirsin?', 'Bu haklarını kullanmak için bize e-posta gönder. İsteğini en geç 30 gün içinde ücretsiz olarak sonuçlandırırız. Yanıtımızı yeterli bulmazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin.']],
   },
   en: {
     ad: 'Become a tester', baslik: 'Try our games before release', kisa: 'If you would like to try our games before release and share your feedback, you can apply to join our test team.',
     giris: 'We are looking for players to test the games we are preparing for Android. If selected, you install the game free of charge through Google Play, play it over a few weeks and tell us about any problems you find.',
-    isim: 'Your name', eposta: 'Your email address', epostaNot: 'Use the address you use for Google Play on your Android phone; the invitation is linked to that account.',
-    yas: 'Your age group', yasNot: 'You must be 18 or older to apply.', sec: 'Select', telefon: 'Your phone model', telefonNot: 'For example, Samsung Galaxy A54',
+    isim: 'Your name', eposta: 'Your email address', epostaNot: 'If you use Android, enter the address of your Google Play account; the invitation is linked to it.',
+    yas: 'Your age group', yasNot: 'You must be 18 or older to apply.', sec: 'Select', telefon: 'Your phone model', telefonNot: 'For example, Samsung Galaxy A54 or iPhone 14',
+    platform: 'Which phone do you use?', platformNot: 'Testing is currently on Android only. If you use an iPhone, we will keep your application and write to you if an iPhone test opens.',
     oyun: 'Which game would you like to test?', ikisi: 'Both', neden: 'Why would you like to be a tester?', nedenNot: 'You can mention any testing experience or similar games you play.',
-    onay: 'I agree to my information being used for this test application as described below.', gonder: 'Send application', bekle: 'Sending',
+    okudum: a => `I have read the ${a('privacy notice')}.`, onay: 'I give my explicit consent to my information being transferred abroad so that it can be stored on Google servers outside Türkiye.', gonder: 'Send application', bekle: 'Sending',
     tamam: 'We have received your application', tamamMetin: 'Thank you. If you are selected, we will send the test invitation to the email address you entered.',
     hata: 'Your application could not be sent. Check your internet connection and try again. If the problem continues, email us:',
-    bilgiBaslik: 'How is your information used?',
-    bilgi: ['We use the information in this form only to select testers, send invitations and contact you about the test. We do not use it for advertising or sell it.',
-      "Applications are stored in a private spreadsheet in Paytak Labs' Google account. If you are selected, your email address is added to the test list on Google Play so you can be invited.",
-      'We delete applications when testing ends. If you would like yours deleted sooner, just email us:'],
+    kvkkAd: 'Privacy notice', kvkkAlt: 'Tester application',
+    kvkk: [
+      ['Who is responsible for your data?', `The personal data in the application form is processed by ${SORUMLU.en} as the data controller under the Turkish Personal Data Protection Law No. 6698 (KVKK). You can reach us at ${EPOSTA}.`],
+      ['What data do we collect?', 'Your name, email address, age group, phone type and model, the game you want to test, your reason for applying, your application language and the application date. We do not ask for sensitive information such as health, beliefs or political views; please do not include it in the form.'],
+      ['Why do we use your data?', 'To review your application, select testers, send test invitations and contact you during the test. We do not use your data for advertising or sell it.'],
+      ['How do we collect it, and on what legal basis?', 'We collect your data electronically through the form on our website, which you fill in yourself. The legal basis is that processing is necessary to set up and run your participation in the test at your request (KVKK Article 5/2-c). For the transfer abroad we also ask for your explicit consent (KVKK Article 9/6-a).'],
+      ['Who do we share it with?', "Applications are stored in a private Google Sheets file in Paytak Labs' Google account. If you are selected, your email address is added to the test list on Google Play so you can be invited. Because Google's servers may be outside Türkiye, this counts as a transfer abroad. The country your data is transferred to may not offer the same level of protection as Türkiye, and it may be harder to exercise your rights there. We share your data with no one else unless the law requires it."],
+      ['How long do we keep it?', 'We delete applications when testing ends. If you ask us to delete yours sooner, or withdraw your consent, we delete it earlier.'],
+      ['Your rights', 'Under KVKK Article 11 you can ask whether your data is processed and request information about it, learn the purpose and whether it is used accordingly, know who it is transferred to in Türkiye or abroad, ask for incomplete or incorrect data to be corrected, ask for your data to be erased or destroyed, ask for those who received it to be told about corrections and deletions, object to a result against you that comes solely from automated analysis, and claim compensation for damage caused by unlawful processing.'],
+      ['How can you use these rights?', 'Email us. We will respond to your request free of charge within 30 days at the latest. If you are not satisfied with our answer, you can file a complaint with the Turkish Personal Data Protection Board.']],
   },
 }
 
@@ -329,15 +346,22 @@ ${GIZLI[d][o].map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('\n')}
 <form action="${BASVURU}" method="post" data-bekle="${t.bekle}">
 ${alan('isim', t.isim, '<input id="isim" name="isim" autocomplete="name" required maxlength="80">')}
 ${alan('eposta', t.eposta, '<input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="120" aria-describedby="eposta-not">', t.epostaNot)}
+<fieldset><legend>${t.platform}</legend>${['Android', 'iPhone'].map(a => `<label><input type="radio" name="platform" value="${a}" required> ${a}${a === 'iPhone' ? ' (iOS)' : ''}</label>`).join('')}<small>${t.platformNot}</small></fieldset>
 <div class="ikili">${alan('yas', t.yas, `<select id="yas" name="yas" required aria-describedby="yas-not"><option value="">${t.sec}</option>${['18-24', '25-34', '35-44', '45+'].map(a => `<option>${a}</option>`).join('')}</select>`, t.yasNot)}
-${alan('telefon', t.telefon, '<input id="telefon" name="telefon" required maxlength="80" aria-describedby="telefon-not">', t.telefonNot)}</div>
+${alan('telefon', t.telefon, '<input id="telefon" name="telefon" required maxlength="60" aria-describedby="telefon-not">', t.telefonNot)}</div>
 <fieldset><legend>${t.oyun}</legend>${[['kafe', m.kafe.ad], ['kulube', m.kulube.ad], ['ikisi', t.ikisi]].map(([k, a]) => `<label><input type="radio" name="oyun" value="${k}" required${k === 'ikisi' ? ' checked' : ''}> ${a}</label>`).join('')}</fieldset>
 ${alan('neden', t.neden, '<textarea id="neden" name="neden" rows="4" required maxlength="1000" aria-describedby="neden-not"></textarea>', t.nedenNot)}
 <label class="tuzak" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="dil" value="${d}">
+<label class="onay"><input type="checkbox" name="okudum" value="evet" required><span>${t.okudum(x => `<a href="${r}${y.kvkk}" target="_blank">${x}</a>`)}</span></label>
 <label class="onay"><input type="checkbox" name="onay" value="evet" required><span>${t.onay}</span></label>
 <button class="dugme">${t.gonder}</button><p class="hata" role="alert" hidden>${t.hata} ${posta}</p></form>
-<div class="tamam" tabindex="-1" hidden><h2>${t.tamam}</h2><p>${t.tamamMetin}</p></div></div></section>
-<section class="kisim bilgilendirme"><h2>${t.bilgiBaslik}</h2>${t.bilgi.map((p, i) => `<p>${p}${i === 2 ? ` ${posta}` : ''}</p>`).join('')}</section></main>${alt(r, d)}`,
+<div class="tamam" tabindex="-1" hidden><h2>${t.tamam}</h2><p>${t.tamamMetin}</p></div></div></section></main>${alt(r, d)}`,
+    })
+    yaz(y.kvkk, d, {
+      baslik: `${t.kvkkAd} | ${t.ad} | Paytak Labs`, tanim: `${t.kvkkAlt}: ${t.kvkkAd}`, sinif: 'metin', karsi: ky.kvkk,
+      govde: r => `${ust(r, d, ky.kvkk)}
+<main><h1>${t.kvkkAd}</h1><p><a href="${r}${y.test}">${t.kvkkAlt}</a> · Paytak Labs · ${m.guncel}: ${KVKK_TARIH[d]}</p>
+${t.kvkk.map(([h, p]) => `<h2>${h}</h2><p>${p.replace(EPOSTA, posta)}</p>`).join('\n')}</main>${alt(r, d)}`,
     })
   }
 }
@@ -350,5 +374,5 @@ writeFileSync(join(CIKTI, 'svg/balik.svg'), `<svg xmlns="http://www.w3.org/2000/
 writeFileSync(join(CIKTI, 'img/logo.svg'), satir('PAYTAK', 'l').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/(<svg[^>]*>)/, `$1<style>${renk}</style>`))
 writeFileSync(join(CIKTI, '.nojekyll'), '')
 writeFileSync(join(CIKTI, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ADRES}/sitemap.xml\n`)
-writeFileSync(join(CIKTI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(YOL).flatMap(y => [y.ana, y.kafe, y.kulube, y.kafe + y.gizli, y.kulube + y.gizli, ...(BASVURU ? [y.test] : [])]).map(u => `<url><loc>${ADRES}/${u}</loc></url>`).join('')}</urlset>\n`)
+writeFileSync(join(CIKTI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(YOL).flatMap(y => [y.ana, y.kafe, y.kulube, y.kafe + y.gizli, y.kulube + y.gizli, ...(BASVURU ? [y.test, y.kvkk] : [])]).map(u => `<url><loc>${ADRES}/${u}</loc></url>`).join('')}</urlset>\n`)
 console.log('Site docs/ klasorune yazildi.')

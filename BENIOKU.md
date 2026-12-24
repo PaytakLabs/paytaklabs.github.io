@@ -9,6 +9,7 @@
 
 `araclar/site.mjs` dosyasının başında: site adresi (`ADRES`), sosyal medya (`SOSYAL`), Google Play linkleri (`MAGAZA`).
 
+KVKK aydınlatma metnindeki veri sorumlusu adı `araclar/site.mjs` içindeki `SORUMLU`.
 Tester başvuruları: `araclar/basvuru.gs` bir Google E-Tablosuna bağlı Apps Script. Web uygulaması adresi `araclar/site.mjs` içindeki `BASVURU`ya yazılınca form ve bağlantıları siteye eklenir; boşken eklenmez.
 AdMob satırı `docs/app-ads.txt` dosyasında; iki oyun aynı hesabı kullanır.
 Oyunların siteden istedikleri `istem-*/istem.md` dosyalarında. İşe başlarken oku; bu klasörleri yayınlanan depoya koyma.

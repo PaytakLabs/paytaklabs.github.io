@@ -56,9 +56,11 @@
     form.addEventListener('submit', async e => {
       e.preventDefault()
       const ad = dugme.textContent
+      const v = Object.fromEntries(new FormData(form))
+      v.telefon = `${v.platform}: ${v.telefon}` // tabloda tek sutun
       dugme.disabled = true; dugme.textContent = form.dataset.bekle; hata.hidden = true
       try {
-        const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))), signal: AbortSignal.timeout(30000) })
+        const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(v), signal: AbortSignal.timeout(30000) })
         if (!(await y.json()).tamam) throw 0
         const t = document.querySelector('.tamam')
         document.querySelector('.basvuru .yazi').hidden = form.hidden = true; t.hidden = false; t.focus(); t.scrollIntoView({ block: 'center' })
