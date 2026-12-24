@@ -146,8 +146,11 @@ fieldset{border:0;margin:0;padding:0;display:grid}legend{padding:0 0 4px}
 fieldset label,.onay{display:flex;gap:12px;align-items:center;min-height:44px}.onay{align-items:flex-start;line-height:1.45}
 [type=radio],[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--lacivert)}
 .tuzak{position:absolute;left:-9999px}button.dugme{border:0;cursor:pointer;justify-self:start}button:disabled{opacity:.6;cursor:default}
-.hata{font-weight:700;color:#a3260b}.tamam{outline:0}.tamam h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}[hidden]{display:none!important}
+.hata{font-weight:700;color:#a3260b}.tamam{outline:0}.tamam h2{font-size:clamp(34px,3.6vw,48px);margin-bottom:10px}[hidden]{display:none!important}
 .test .tepe{padding-bottom:clamp(60px,8vw,120px)}
+.test{display:flex;flex-direction:column;min-height:100svh}.test main{flex:1;display:grid}
+.basvuru{align-self:start}.basvuru:has(.tamam:not([hidden])){max-width:620px;margin-top:clamp(20px,6vh,70px);text-align:center}
+.tamam p{font-size:clamp(18px,1.4vw,21px);margin-bottom:24px}
 .metin main{max-width:760px;padding:120px 18px 80px;margin:auto;min-height:80vh}
 .metin h1{font-size:clamp(40px,6vw,60px);margin-bottom:14px}.metin h2{font-size:25px;margin:34px 0 8px}
 

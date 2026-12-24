@@ -63,7 +63,7 @@
         const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(v), signal: AbortSignal.timeout(30000) })
         if (!(await y.json()).tamam) throw 0
         const t = document.querySelector('.tamam')
-        document.querySelector('.basvuru .yazi').hidden = form.hidden = true; t.hidden = false; t.focus(); t.scrollIntoView({ block: 'center' })
+        document.querySelector('.basvuru .yazi').hidden = form.hidden = true; t.hidden = false; t.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' })
       } catch { hata.hidden = false }
       dugme.disabled = false; dugme.textContent = ad
     })

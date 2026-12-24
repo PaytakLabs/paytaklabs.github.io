@@ -157,7 +157,7 @@ const TEST = {
     platform: 'Hangi telefonu kullanıyorsun?', platformNot: 'Testler şimdilik yalnızca Android’de yapılıyor. iPhone kullanıyorsan başvurunu kaydederiz; iPhone testi açılırsa sana yazarız.',
     oyun: 'Hangi oyunu test etmek istersin?', ikisi: 'İkisini de', neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
     okudum: a => `${a('Aydınlatma metnini')} okudum.`, onay: 'Bilgilerimin, Google’ın yurt dışındaki sunucularında saklanması amacıyla yurt dışına aktarılmasına açık rıza veriyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
-    tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese e-postayla göndereceğiz.',
+    tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese <span class="tek">e-postayla</span> göndereceğiz.',
     hata: 'Başvurun gönderilemedi. İnternet bağlantını kontrol edip yeniden dene. Sorun sürerse bize e-posta yaz:',
     kvkkAd: 'Aydınlatma metni', kvkkAlt: 'Test başvurusu',
     kvkk: [
@@ -355,7 +355,7 @@ ${alan('neden', t.neden, '<textarea id="neden" name="neden" rows="4" required ma
 <label class="onay"><input type="checkbox" name="okudum" value="evet" required><span>${t.okudum(x => `<a href="${r}${y.kvkk}" target="_blank">${x}</a>`)}</span></label>
 <label class="onay"><input type="checkbox" name="onay" value="evet" required><span>${t.onay}</span></label>
 <button class="dugme">${t.gonder}</button><p class="hata" role="alert" hidden>${t.hata} ${posta}</p></form>
-<div class="tamam" tabindex="-1" hidden><h2>${t.tamam}</h2><p>${t.tamamMetin}</p></div></div></section></main>${alt(r, d)}`,
+<div class="tamam" tabindex="-1" hidden><h2>${t.tamam}</h2><p>${t.tamamMetin}</p><a class="dugme" href="${r}${y.ana || './'}">${m.don}</a></div></div></section></main>${alt(r, d)}`,
     })
     yaz(y.kvkk, d, {
       baslik: `${t.kvkkAd} | ${t.ad} | Paytak Labs`, tanim: `${t.kvkkAlt}: ${t.kvkkAd}`, sinif: 'metin', karsi: ky.kvkk,
