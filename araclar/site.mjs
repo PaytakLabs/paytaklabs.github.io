@@ -12,7 +12,7 @@ const EPOSTA = 'paytaklabs@gmail.com'
 const SOSYAL = [] // ornek: ['Instagram', 'https://instagram.com/...']
 const MAGAZA = { kafe: '', kulube: '' } // Google Play linkleri gelince buraya
 // Tester basvurularini alan Google Apps Script adresi (araclar/basvuru.gs). Bos oldukca form ve baglantilari siteye konmaz.
-const BASVURU = 'https://script.google.com/macros/s/AKfycbyhrJt4JGhxT2v3GExca78kuxUBvRUNca-SwvdFPRHIFx4M5SHUOW_NBpG5AMvB22SPoA/exec'
+const BASVURU = 'https://script.google.com/macros/s/AKfycbzzzKoXUcl7q-cTMWCYV6X2Y42Zy_igBgZaf8r_ky8wO_NtQikJIVW4npayRHNgXrnC/exec'
 const KVKK_TARIH = { tr: '24 Aralık 2026', en: 'December 24, 2026' }
 // KVKK aydinlatma metninde gorunen veri sorumlusu
 const SORUMLU = { tr: 'Paytak Labs', en: 'Paytak Labs' }
