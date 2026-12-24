@@ -2,25 +2,12 @@
  * Tester basvurularini bagli oldugu Google E-Tablosuna yazar.
  * Kurulum: E-Tablo > Uzantilar > Apps Script > bu dosyayi yapistir > Dagit > Yeni dagitim > Web uygulamasi
  * (Yurutme: Ben, Erisim: Herkes). Verilen adres araclar/site.mjs icindeki BASVURU'ya yazilir.
- * Guncelleme: dosyayi yapistir, kaydet, "denemeEpostasi"ni calistirip izin ver, sonra
- * Dagit > Dagitimlari yonet > Duzenle > Yeni surum (adres ayni kalir).
+ * Guncelleme: dosyayi yapistir, kaydet, Dagit > Dagitimlari yonet > Duzenle > Yeni surum (adres ayni kalir).
+ * E-posta gondermez; basvurular yalnizca tabloya yazilir.
  */
 const ALANLAR = { isim: 80, eposta: 120, yas: 5, telefon: 80, oyun: 6, neden: 1000, dil: 2 }
 const BASLIK = ['Tarih', 'Ad', 'E-posta', 'Yaş', 'Telefon', 'Oyun', 'Neden', 'Dil', 'Durum']
 const EN_COK = 2000 // tablo bu kadar satira ulasinca yeni basvuru alinmaz
-const EPOSTA = 'paytaklabs@gmail.com' // yeni basvuru bildirimleri buraya gelir; basvurana e-posta gitmez
-const OYUNLAR = { kafe: 'Penguenin Yağmurlu Kafesi', kulube: 'Penguen Kakao Kulübesi', ikisi: 'İki oyun' }
-
-// E-posta gitmezse (gunluk sinir, izin eksigi) basvuru yine gecerlidir; hata Yurutmeler ekraninda gorunur.
-function bildir(konu, metin) {
-  try { MailApp.sendEmail(EPOSTA, konu, metin) } catch (h) { console.error('E-posta gonderilemedi: ' + h) }
-}
-
-// Apps Script ekraninda bir kez elle calistirilir: izin ister ve deneme e-postasi yollar.
-function denemeEpostasi() {
-  MailApp.sendEmail(EPOSTA, 'Paytak Labs deneme e-postası', 'Bildirimler çalışıyor. Yeni başvuru gelince bu adrese haber verilecek.')
-  console.log('Tamam: deneme e-postası gönderildi.')
-}
 
 function doPost(e) {
   const yanit = tamam => ContentService.createTextOutput(JSON.stringify({ tamam })).setMimeType(ContentService.MimeType.JSON)
@@ -38,20 +25,17 @@ function doPost(e) {
 
   const kilit = LockService.getScriptLock()
   try { kilit.waitLock(15000) } catch (_) { return yanit(false) }
-  let tablo
   try {
     const kitap = SpreadsheetApp.getActiveSpreadsheet()
     const sayfa = kitap.getSheetByName('Başvurular') || kitap.insertSheet('Başvurular')
     if (!sayfa.getLastRow()) { sayfa.appendRow(BASLIK); sayfa.setFrozenRows(1) }
     if (sayfa.getLastRow() > EN_COK) return yanit(false)
     const satir = sayfa.getLastRow() + 1
-    tablo = kitap.getUrl()
     const degerler = [v.isim, v.eposta, v.yas, v.telefon, v.oyun, v.neden, v.dil, 'Yeni']
     // Once duz metin bicimi: "=" ile baslayan yazilar formul, "18-24" tarih sayilmaz.
     sayfa.getRange(satir, 2, 1, degerler.length).setNumberFormat('@').setValues([degerler])
     sayfa.getRange(satir, 1).setValue(new Date())
     SpreadsheetApp.flush()
+    return yanit(true)
   } finally { kilit.releaseLock() }
-  bildir('Yeni test başvurusu: ' + OYUNLAR[v.oyun], 'Yeni bir test başvurusu geldi.\n\nOyun: ' + OYUNLAR[v.oyun] + '\nTelefon: ' + v.telefon + '\n\nBaşvuruların tamamı: ' + tablo)
-  return yanit(true)
 }
