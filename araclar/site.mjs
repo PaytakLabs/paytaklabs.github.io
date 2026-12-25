@@ -277,7 +277,7 @@ function yaz(yol, d, { baslik, tanim, sinif, govde, karsi, resim = 'img/paylasim
   const html = `<!doctype html>
 <html lang="${d}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffaa78">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffaa78" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#17213f" media="(prefers-color-scheme:dark)">
 <title>${baslik}</title><meta name="description" content="${temiz(tanim)}">
 ${kok ? '' : `<link rel="canonical" href="${ADRES}/${yol}"><link rel="alternate" hreflang="tr" href="${ADRES}/${tr}"><link rel="alternate" hreflang="en" href="${ADRES}/${en}">
 <meta property="og:title" content="${temiz(baslik)}"><meta property="og:description" content="${temiz(tanim)}"><meta property="og:image" content="${ADRES}/${resim}"><meta property="og:url" content="${ADRES}/${yol}"><meta name="twitter:card" content="summary_large_image">`}
@@ -369,7 +369,8 @@ yaz('404.html', 'tr', { baslik: 'Paytak Labs', tanim: M.tr.yok, sinif: 'metin', 
 
 const renk = '.c{fill:none;stroke:#20304f;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}.govde,.goz{fill:#20304f}.ak{fill:#fff}.ayak{fill:#f0641e}.alan{fill:none}'
 writeFileSync(join(CIKTI, 'img/simge.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 0 252 252"><style>${renk}</style><rect x="-40" width="252" height="252" rx="56" fill="#ffc52e"/>${HARF.A[1]}</svg>`)
-for (const [ad, c] of [['paytak', '#20304f'], ['yavru', '#8d86a8'], ['mor', '#5a4a86'], ['mavi', '#3f6f9c']]) writeFileSync(join(CIKTI, `svg/${ad}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 14 184 226" width="184" height="226"><style>${renk.replace('.govde,.goz{fill:#20304f}', `.govde{fill:${c}}.goz{fill:#20304f}`)}</style>${HARF.A[1]}</svg>`)
+const GECE = { '#20304f': '#4d68ab', '#5a4a86': '#8a76c4' } // koyu penguenler karanlik temada acilir
+for (const [ad, c] of [['paytak', '#20304f'], ['yavru', '#8d86a8'], ['mor', '#5a4a86'], ['mavi', '#3f6f9c']]) writeFileSync(join(CIKTI, `svg/${ad}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 14 184 226" width="184" height="226"><style>${renk.replace('.govde,.goz{fill:#20304f}', `.govde{fill:${c}}.goz{fill:#20304f}`)}${GECE[c] ? `@media(prefers-color-scheme:dark){.govde{fill:${GECE[c]}}}` : ''}</style>${HARF.A[1]}</svg>`)
 writeFileSync(join(CIKTI, 'svg/balik.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 112 70" width="112" height="70">${baligi('#f0641e', '#ffc52e')}</svg>`)
 writeFileSync(join(CIKTI, 'img/logo.svg'), satir('PAYTAK', 'l').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/(<svg[^>]*>)/, `$1<style>${renk}</style>`))
 writeFileSync(join(CIKTI, '.nojekyll'), '')
