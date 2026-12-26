@@ -13,7 +13,7 @@ const SOSYAL = [] // ornek: ['Instagram', 'https://instagram.com/...']
 const MAGAZA = { kafe: '', kulube: '' } // Google Play linkleri gelince buraya
 // Tester basvurularini alan Google Apps Script adresi (araclar/basvuru.gs). Bos oldukca form ve baglantilari siteye konmaz.
 const BASVURU = 'https://script.google.com/macros/s/AKfycbzzzKoXUcl7q-cTMWCYV6X2Y42Zy_igBgZaf8r_ky8wO_NtQikJIVW4npayRHNgXrnC/exec'
-const KVKK_TARIH = { tr: '24 Aralık 2026', en: 'December 24, 2026' }
+const KVKK_TARIH = { tr: '26 Aralık 2026', en: 'December 26, 2026' }
 // KVKK aydinlatma metninde gorunen veri sorumlusu
 const SORUMLU = { tr: 'Paytak Labs', en: 'Paytak Labs' }
 const TARIH = { tr: '23 Aralık 2026', en: 'December 23, 2026' }
@@ -155,14 +155,14 @@ const TEST = {
     isim: 'Adın', eposta: 'E-posta adresin', epostaNot: 'Android kullanıyorsan Google Play hesabının adresini yaz; davet bu hesaba tanımlanır.',
     yas: 'Yaş aralığın', yasNot: 'Başvurular 18 yaş ve üzeri içindir.', sec: 'Seç', telefon: 'Telefonunun modeli', telefonNot: 'Örneğin Samsung Galaxy A54 veya iPhone 14',
     platform: 'Hangi telefonu kullanıyorsun?', platformNot: 'Testler şimdilik yalnızca Android’de yapılıyor. iPhone kullanıyorsan başvurunu kaydederiz; iPhone testi açılırsa sana yazarız.',
-    oyun: 'Hangi oyunu test etmek istersin?', ikisi: 'İkisini de', neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
+    neden: 'Neden test etmek istiyorsun?', nedenNot: 'Daha önce oyun test ettiysen veya benzer oyunlar oynuyorsan yazabilirsin.',
     okudum: a => `${a('Aydınlatma metnini')} okudum.`, onay: 'Bilgilerimin, Google’ın yurt dışındaki sunucularında saklanması amacıyla yurt dışına aktarılmasına açık rıza veriyorum.', gonder: 'Başvuruyu gönder', bekle: 'Gönderiliyor',
     tamam: 'Başvurun alındı', tamamMetin: 'Teşekkür ederiz. Seçilirsen test davetini yazdığın adrese <span class="tek">e-postayla</span> göndereceğiz.',
     hata: 'Başvurun gönderilemedi. İnternet bağlantını kontrol edip yeniden dene. Sorun sürerse bize e-posta yaz:',
     kvkkAd: 'Aydınlatma metni', kvkkAlt: 'Test başvurusu',
     kvkk: [
       ['Veri sorumlusu', `Başvuru formundaki kişisel verilerin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu olarak ${SORUMLU.tr} tarafından işlenir. Bize ${EPOSTA} adresinden ulaşabilirsin.`],
-      ['Hangi verileri topluyoruz?', 'Adın, e-posta adresin, yaş aralığın, telefonunun türü ve modeli, test etmek istediğin oyun, başvuru nedenin, başvuru dilin ve başvuru tarihin. Sağlık, inanç veya siyasi görüş gibi özel nitelikli bilgiler istemiyoruz; lütfen bunları forma yazma.'],
+      ['Hangi verileri topluyoruz?', 'Adın, e-posta adresin, yaş aralığın, telefonunun türü ve modeli, başvuru nedenin, başvuru dilin ve başvuru tarihin. Sağlık, inanç veya siyasi görüş gibi özel nitelikli bilgiler istemiyoruz; lütfen bunları forma yazma.'],
       ['Verilerini hangi amaçla kullanıyoruz?', 'Başvurunu değerlendirmek, test katılımcılarını seçmek, test daveti göndermek ve test süresince seninle iletişim kurmak için. Verilerini reklam için kullanmayız ve satmayız.'],
       ['Verilerini nasıl topluyoruz, hukuki sebebi nedir?', 'Verilerini internet sitemizdeki form aracılığıyla, senin doldurmanla elektronik ortamda topluyoruz. Hukuki sebep, talebin üzerine test katılımının kurulması ve yürütülmesi için veri işlemenin gerekli olmasıdır (KVKK madde 5/2-c). Yurt dışına aktarım için ayrıca açık rızanı alırız (KVKK madde 9/6-a).'],
       ['Verilerini kimlere aktarıyoruz?', 'Başvurular, Paytak Labs’ın Google hesabındaki, herkese açık olmayan bir Google E-Tablosunda saklanır. Seçilirsen e-posta adresin, davet için Google Play’in test listesine eklenir. Google’ın sunucuları yurt dışında bulunabileceği için bu saklama yurt dışına aktarım sayılır. Verilerin aktarıldığı ülkede Türkiye’deki kadar koruma bulunmayabilir ve haklarını orada kullanman daha zor olabilir. Verilerini bunun dışında, kanunen zorunlu olmadıkça kimseyle paylaşmayız.'],
@@ -176,14 +176,14 @@ const TEST = {
     isim: 'Your name', eposta: 'Your email address', epostaNot: 'If you use Android, enter the address of your Google Play account; the invitation is linked to it.',
     yas: 'Your age group', yasNot: 'You must be 18 or older to apply.', sec: 'Select', telefon: 'Your phone model', telefonNot: 'For example, Samsung Galaxy A54 or iPhone 14',
     platform: 'Which phone do you use?', platformNot: 'Testing is currently on Android only. If you use an iPhone, we will keep your application and write to you if an iPhone test opens.',
-    oyun: 'Which game would you like to test?', ikisi: 'Both', neden: 'Why would you like to be a tester?', nedenNot: 'You can mention any testing experience or similar games you play.',
+    neden: 'Why would you like to be a tester?', nedenNot: 'You can mention any testing experience or similar games you play.',
     okudum: a => `I have read the ${a('privacy notice')}.`, onay: 'I give my explicit consent to my information being transferred abroad so that it can be stored on Google servers outside Türkiye.', gonder: 'Send application', bekle: 'Sending',
     tamam: 'We have received your application', tamamMetin: 'Thank you. If you are selected, we will send the test invitation to the email address you entered.',
     hata: 'Your application could not be sent. Check your internet connection and try again. If the problem continues, email us:',
     kvkkAd: 'Privacy notice', kvkkAlt: 'Tester application',
     kvkk: [
       ['Who is responsible for your data?', `The personal data in the application form is processed by ${SORUMLU.en} as the data controller under the Turkish Personal Data Protection Law No. 6698 (KVKK). You can reach us at ${EPOSTA}.`],
-      ['What data do we collect?', 'Your name, email address, age group, phone type and model, the game you want to test, your reason for applying, your application language and the application date. We do not ask for sensitive information such as health, beliefs or political views; please do not include it in the form.'],
+      ['What data do we collect?', 'Your name, email address, age group, phone type and model, your reason for applying, your application language and the application date. We do not ask for sensitive information such as health, beliefs or political views; please do not include it in the form.'],
       ['Why do we use your data?', 'To review your application, select testers, send test invitations and contact you during the test. We do not use your data for advertising or sell it.'],
       ['How do we collect it, and on what legal basis?', 'We collect your data electronically through the form on our website, which you fill in yourself. The legal basis is that processing is necessary to set up and run your participation in the test at your request (KVKK Article 5/2-c). For the transfer abroad we also ask for your explicit consent (KVKK Article 9/6-a).'],
       ['Who do we share it with?', "Applications are stored in a private Google Sheets file in Paytak Labs' Google account. If you are selected, your email address is added to the test list on Google Play so you can be invited. Because Google's servers may be outside Türkiye, this counts as a transfer abroad. The country your data is transferred to may not offer the same level of protection as Türkiye, and it may be harder to exercise your rights there. We share your data with no one else unless the law requires it."],
@@ -319,7 +319,7 @@ ${BASVURU ? `<section class="davet"><h2>${TEST[d].baslik}</h2><p>${TEST[d].kisa}
       baslik: `${g.ad} | Paytak Labs`, tanim: g.kisa, sinif: `tanitim ${o}`, karsi: ky[o], resim: o === 'kafe' ? 'img/kafe-paylasim.jpg' : 'img/paylasim.jpg',
       govde: r => `${ust(r, d, ky[o])}
 <main>
-<section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>${BASVURU ? `<a class="dugme" href="${r}${y.test}?${o}">${TEST[d].ad}</a>` : ''}`}</div></div></section>
+<section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>${BASVURU ? `<a class="dugme" href="${r}${y.test}">${TEST[d].ad}</a>` : ''}`}</div></div></section>
 <dl class="bilgi">${m.bilgi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <section class="ekranlar ${o}-e" aria-label="${m.ekranlar}" tabindex="0">${ekran.map(([s, a], i) => `<figure><img src="${r}${s}" alt="" width="600" height="1067"${i > 3 ? ' loading="lazy"' : ''}><figcaption>${a}</figcaption></figure>`).join('')}</section>
 <section class="kisim"><h2>${m.ozellikler}</h2><ul class="ozellikler">${g.ozellik.map(([b, p]) => `<li><h3>${b}</h3><p>${p}</p></li>`).join('')}</ul></section>
@@ -349,9 +349,8 @@ ${alan('eposta', t.eposta, '<input id="eposta" name="eposta" type="email" autoco
 <fieldset><legend>${t.platform}</legend>${['Android', 'iPhone'].map(a => `<label><input type="radio" name="platform" value="${a}" required> ${a}${a === 'iPhone' ? ' (iOS)' : ''}</label>`).join('')}<small>${t.platformNot}</small></fieldset>
 <div class="ikili">${alan('yas', t.yas, `<select id="yas" name="yas" required aria-describedby="yas-not"><option value="">${t.sec}</option>${['18-24', '25-34', '35-44', '45+'].map(a => `<option>${a}</option>`).join('')}</select>`, t.yasNot)}
 ${alan('telefon', t.telefon, '<input id="telefon" name="telefon" required maxlength="60" aria-describedby="telefon-not">', t.telefonNot)}</div>
-<fieldset><legend>${t.oyun}</legend>${[['kafe', m.kafe.ad], ['kulube', m.kulube.ad], ['ikisi', t.ikisi]].map(([k, a]) => `<label><input type="radio" name="oyun" value="${k}" required${k === 'ikisi' ? ' checked' : ''}> ${a}</label>`).join('')}</fieldset>
 ${alan('neden', t.neden, '<textarea id="neden" name="neden" rows="4" required maxlength="1000" aria-describedby="neden-not"></textarea>', t.nedenNot)}
-<label class="tuzak" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="dil" value="${d}">
+<label class="tuzak" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="dil" value="${d}"><input type="hidden" name="oyun" value="ikisi">
 <label class="onay"><input type="checkbox" name="okudum" value="evet" required><span>${t.okudum(x => `<a href="${r}${y.kvkk}" target="_blank">${x}</a>`)}</span></label>
 <label class="onay"><input type="checkbox" name="onay" value="evet" required><span>${t.onay}</span></label>
 <button class="dugme">${t.gonder}</button><p class="hata" role="alert" hidden>${t.hata} ${posta}</p></form>

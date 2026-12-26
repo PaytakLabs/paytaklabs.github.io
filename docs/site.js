@@ -58,8 +58,7 @@
   // Tester basvurusu: Google Apps Script'e gonderir, ancak kaydedildigi yaniti gelince tesekkur gosterir.
   const form = document.querySelector('.basvuru form')
   if (form) {
-    const sec = form.querySelector(`[name=oyun][value="${location.search.slice(1).replace(/\W/g, '')}"]`), dugme = form.querySelector('button'), hata = form.querySelector('.hata')
-    if (sec) sec.checked = true
+    const dugme = form.querySelector('button'), hata = form.querySelector('.hata')
     form.addEventListener('submit', async e => {
       e.preventDefault()
       const ad = dugme.textContent
