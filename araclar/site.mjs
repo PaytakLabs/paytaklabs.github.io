@@ -234,7 +234,7 @@ const ayak = (...x) => x.map(c => `<path class="ayak" d="M${c - 8},206 h16 l19,2
 const cizgi = d => `<path class="c" d="${d}"/>`
 const penguen = `<path class="govde" d="M0,196 V128 C0,62 34,20 86,20 S172,62 172,128 V196 Q172,220 148,220 H122 V196 a36,30 0 0 0 -72,0 V220 H24 Q0,220 0,196Z"/>
 <path class="ak" d="M50,227 V196 a36,30 0 0 1 72,0 V227z M86,80 C72,54 32,58 32,97 C32,129 58,144 86,144 S140,129 140,97 C140,58 100,54 86,80Z"/>
-<g class="goz"><ellipse cx="62" cy="98" rx="8" ry="10"/><ellipse cx="110" cy="98" rx="8" ry="10"/></g><path class="ayak" d="M74,112 Q86,103 98,112 Q86,130 74,112Z"/>`
+<g class="bak"><g class="goz"><ellipse cx="62" cy="98" rx="8" ry="10"/><ellipse cx="110" cy="98" rx="8" ry="10"/></g></g><path class="ayak" d="M74,112 Q86,103 98,112 Q86,130 74,112Z"/>`
 const HARF = {
   P: [142, ayak(12, 48) + cizgi('M30,198 V42 H72 a46,46 0 0 1 0,92 H34')],
   A: [172, ayak(26, 146) + penguen],
@@ -249,7 +249,7 @@ const HARF = {
 const satir = (s, ad, bas = 0, ara = 14) => {
   let x = 4
   const g = [...s].map((h, i) => {
-    const [w, ic] = HARF[h], t = `<g transform="translate(${x} 0)"><g class="harf" style="--i:${bas + i}"><rect class="alan" x="-7" y="10" width="${w + 14}" height="230"/>${ic}</g></g>`
+    const [w, ic] = HARF[h], t = `<g transform="translate(${x} 0)"><g class="gelen" style="--i:${bas + i}"><g class="harf"><rect class="alan" x="-7" y="10" width="${w + 14}" height="230"/>${ic}</g></g></g>`
     x += w + ara
     return t
   }).join('')
@@ -277,7 +277,7 @@ function yaz(yol, d, { baslik, tanim, sinif, govde, karsi, resim = 'img/paylasim
   const html = `<!doctype html>
 <html lang="${d}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffaa78" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#17213f" media="(prefers-color-scheme:dark)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffaa78" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1f2150" media="(prefers-color-scheme:dark)">
 <title>${baslik}</title><meta name="description" content="${temiz(tanim)}">
 ${kok ? '' : `<link rel="canonical" href="${ADRES}/${yol}"><link rel="alternate" hreflang="tr" href="${ADRES}/${tr}"><link rel="alternate" hreflang="en" href="${ADRES}/${en}">
 <meta property="og:title" content="${temiz(baslik)}"><meta property="og:description" content="${temiz(tanim)}"><meta property="og:image" content="${ADRES}/${resim}"><meta property="og:url" content="${ADRES}/${yol}"><meta name="twitter:card" content="summary_large_image">`}
@@ -296,6 +296,29 @@ ${govde(r)}
 }
 
 const CIKTI = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs')
+
+// stil.css'i docs/ icine eski tarayicilarin (2018 ve sonrasi) anlayacagi yedeklerle yazar. Tarayici anlamadigi satiri atlar, ustundeki yedegi kullanir.
+const ilk = v => { // clamp/min/max yerine ilk degeri koyar
+  for (let m; (m = /\b(clamp|min|max)\(/.exec(v));) {
+    let i = m.index + m[0].length, d = 1, son = -1
+    for (; d; i++) { if (v[i] === '(') d++; else if (v[i] === ')') d--; else if (v[i] === ',' && d === 1 && son < 0) son = i }
+    v = v.slice(0, m.index) + v.slice(m.index + m[0].length, son) + v.slice(i)
+  }
+  return v
+}
+const uyumlu = css => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/([{;]\s*)([a-z-]+):([^;{}]+)(?=[;}])/g, (tum, bas, ad, deger) => {
+  if (/^(translate|scale|rotate|aspect-ratio)$/.test(ad)) throw Error(`Eski tarayicilar bilmiyor: ${ad}:${deger}`)
+  if (ad === 'inset') { const [u, s = u, a = u, l = s] = deger.trim().split(/ (?![^(]*\))/); return `${bas}top:${u};right:${s};bottom:${a};left:${l}` }
+  if (ad === 'gap') return `${bas}grid-gap:${ilk(deger)};gap:${deger}`
+  if (ad.startsWith('--') || !/\b(clamp|min|max)\(|\dsvh/.test(deger)) return tum
+  if (deger.includes('var(')) throw Error(`var() ile clamp/min/max ayni satirda olmaz, yedek calismaz: ${ad}:${deger}`)
+  return `${bas}${ad}:${ilk(deger.replace(/svh/g, 'vh'))};${ad}:${deger}`
+})
+{
+  const css = readFileSync(new URL('stil.css', import.meta.url), 'utf8')
+  if (/:(is|has|where)\(/.test(css)) throw Error('stil.css: :is/:has/:where eski tarayicilarda butun kurali dusurur')
+  writeFileSync(join(CIKTI, 'stil.css'), uyumlu(css))
+}
 for (const d of ['tr', 'en']) {
   const m = M[d], y = YOL[d], ky = YOL[d === 'tr' ? 'en' : 'tr']
   yaz(y.ana, d, {
@@ -322,7 +345,7 @@ ${BASVURU ? `<section class="davet"><h2>${TEST[d].baslik}</h2><p>${TEST[d].kisa}
 <section class="tepe">${ufuk()}<div class="oyun ${o}">${sahne(o, r, m)}<div class="yazi"><h1>${g.ad}</h1><p>${g.uzun}</p>${MAGAZA[o] ? `<a class="dugme" href="${MAGAZA[o]}">${m.indir}</a>` : `<p class="durum">${m.yakinda}</p>${BASVURU ? `<a class="dugme" href="${r}${y.test}">${TEST[d].ad}</a>` : ''}`}</div></div></section>
 <dl class="bilgi">${m.bilgi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <section class="ekranlar ${o}-e" aria-label="${m.ekranlar}" tabindex="0">${ekran.map(([s, a], i) => `<figure><img src="${r}${s}" alt="" width="600" height="1067"${i > 3 ? ' loading="lazy"' : ''}><figcaption>${a}</figcaption></figure>`).join('')}</section>
-<section class="kisim"><h2>${m.ozellikler}</h2><ul class="ozellikler">${g.ozellik.map(([b, p]) => `<li><h3>${b}</h3><p>${p}</p></li>`).join('')}</ul></section>
+<section class="kisim"><div class="panel"><h2>${m.ozellikler}</h2><ul class="ozellikler">${g.ozellik.map(([b, p]) => `<li><h3>${b}</h3><p>${p}</p></li>`).join('')}</ul></div></section>
 ${g.gruplar.map(([b, not, k]) => `<section class="kisim"><h2>${b}</h2>${not ? `<p class="not">${not}</p>` : ''}<ul class="kisiler">${k.map(([f, a, n]) => `<li><span class="yuvarlak"><img src="${r}${o === 'kafe' ? `img/${f}.webp` : `svg/${f}.svg`}" alt="" loading="lazy"></span><div><h3>${a}</h3><p>${n}</p></div></li>`).join('')}</ul></section>`).join('\n')}
 <section class="kisim sss"><h2>${m.sss}</h2><dl>${g.sorular.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl></section>
 <section class="deniz son">${deniz()}<p>${m.digerOyun}</p><h2>${m[diger].ad}</h2><a class="dugme" href="${r}${y[diger]}">${m.git}</a></section>
@@ -368,8 +391,8 @@ yaz('404.html', 'tr', { baslik: 'Paytak Labs', tanim: M.tr.yok, sinif: 'metin', 
 
 const renk = '.c{fill:none;stroke:#20304f;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}.govde,.goz{fill:#20304f}.ak{fill:#fff}.ayak{fill:#f0641e}.alan{fill:none}'
 writeFileSync(join(CIKTI, 'img/simge.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 0 252 252"><style>${renk}</style><rect x="-40" width="252" height="252" rx="56" fill="#ffc52e"/>${HARF.A[1]}</svg>`)
-const GECE = { '#20304f': '#4d68ab', '#5a4a86': '#8a76c4' } // koyu penguenler karanlik temada acilir
-for (const [ad, c] of [['paytak', '#20304f'], ['yavru', '#8d86a8'], ['mor', '#5a4a86'], ['mavi', '#3f6f9c']]) writeFileSync(join(CIKTI, `svg/${ad}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 14 184 226" width="184" height="226"><style>${renk.replace('.govde,.goz{fill:#20304f}', `.govde{fill:${c}}.goz{fill:#20304f}`)}${GECE[c] ? `@media(prefers-color-scheme:dark){.govde{fill:${GECE[c]}}}` : ''}</style>${HARF.A[1]}</svg>`)
+const GECE = { '#20304f': '#27306b', '#5a4a86': '#6a56ad', '#8d86a8': '#8a86bd', '#3f6f9c': '#3f6f9c' } // karanlik temada ay isigi gibi acik kenar cizgisi alirlar
+for (const [ad, c] of [['paytak', '#20304f'], ['yavru', '#8d86a8'], ['mor', '#5a4a86'], ['mavi', '#3f6f9c']]) writeFileSync(join(CIKTI, `svg/${ad}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 14 184 226" width="184" height="226"><style>${renk.replace('.govde,.goz{fill:#20304f}', `.govde{fill:${c}}.goz{fill:#20304f}`)}${GECE[c] ? `@media(prefers-color-scheme:dark){.govde{fill:${GECE[c]};stroke:#dfe3ff;stroke-width:8;paint-order:stroke}}` : ''}</style>${HARF.A[1]}</svg>`)
 writeFileSync(join(CIKTI, 'svg/balik.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 112 70" width="112" height="70">${baligi('#f0641e', '#ffc52e')}</svg>`)
 writeFileSync(join(CIKTI, 'img/logo.svg'), satir('PAYTAK', 'l').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/(<svg[^>]*>)/, `$1<style>${renk}</style>`))
 writeFileSync(join(CIKTI, '.nojekyll'), '')

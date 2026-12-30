@@ -10,7 +10,10 @@ const kuyruk = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><pa
 const marti = (x, y, s) => `<path d="M${x - 26 * s},${y - 8 * s} q${14 * s},${-14 * s} ${26 * s},${8 * s} q${12 * s},${-22 * s} ${26 * s},${-8 * s}" fill="none" stroke="#7c4a6b" stroke-width="${5 * s}" stroke-linecap="round" stroke-linejoin="round"/>`
 
 // Ay ve yildizlar yalnizca karanlik temada gorunur (stil.css sonu)
-const gok = (x, y, r, en, boy) => `<g class="gok"><g fill="#fff3cf">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 397 + 60) % en}" cy="${(i * 173) % boy - boy * .55 | 0}" r="${2 + i % 3}" opacity="${.45 + i % 4 * .15}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="${r * 1.7}" fill="#fff3cf" opacity=".09"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3cf"/><g fill="#e6d6ad"><circle cx="${x - r * .35}" cy="${y - r * .2}" r="${r * .2}"/><circle cx="${x + r * .3}" cy="${y + r * .3}" r="${r * .26}"/><circle cx="${x + r * .25}" cy="${y - r * .45}" r="${r * .12}"/></g></g>`
+const gok = (x, y, r, en, boy) => `<g class="gok"><g fill="none" stroke-linecap="round">${[["#62e0c2", y * 1.12, 1], ["#b48cf2", y * .72, .8]].flatMap(([c, k, o]) => [150, 96, 44].map(w => `<path d="M${-en * .1},${k + r * 1.6} C${en * .16},${k - r * 2.6} ${en * .34},${k + r * 2.8} ${en * .56},${k - r * .4} S${en * .9},${k - r * 2.4} ${en * 1.1},${k + r * .6}" stroke="${c}" stroke-width="${w * r / 66}" opacity="${.13 * o}"/>`)).join("")}</g><g fill="#fff3cf">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 397 + 60) % en}" cy="${(i * 173) % boy - boy * .55 | 0}" r="${2 + i % 3}" opacity="${.45 + i % 4 * .15}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="${r * 1.7}" fill="#fff3cf" opacity=".09"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3cf"/><g fill="#e6d6ad"><circle cx="${x - r * .35}" cy="${y - r * .2}" r="${r * .2}"/><circle cx="${x + r * .3}" cy="${y + r * .3}" r="${r * .26}"/><circle cx="${x + r * .25}" cy="${y - r * .45}" r="${r * .12}"/></g></g>`
+
+// Karanlik temada kar asagi dogru sayfa rengine karisir
+const golge = (id, d, y1, y2) => `<g class="gok"><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y1}" y2="${y2}"><stop stop-color="#1a1c3d" stop-opacity="0"/><stop offset="1" stop-color="#1a1c3d"/></linearGradient><path d="${d}" fill="url(#${id})"/></g>`
 
 // Telefon icin dikey manzara: olculer genislige bagli, alttan hizali. Logo buz parcasinin ustunde durur (stil.css .logo ile birlikte degisir).
 const dar = () => `<svg class="ufuk dar" viewBox="0 0 780 1200" aria-hidden="true">
@@ -24,7 +27,7 @@ ${[[860, '#fc9871'], [660, '#ffaa78'], [500, '#ffc085'], [370, '#ffd698']].map((
 ${buzul(84, 650, 330, 330)}${buzul(700, 656, 370, 400, -1)}${buzul(292, 632, 130, 92, -1)}
 <g class="parca"><path d="M14,744 L70,676 L250,662 L430,672 L610,660 L722,680 L768,752 L700,806 L520,796 L330,812 L110,800Z" fill="#fff6ee"/><path d="M14,744 L110,800 L330,812 L520,796 L700,806 L768,752 L756,784 L700,836 L520,824 L330,842 L110,830 L26,778Z" fill="#c9b6dc"/></g>
 <path d="M0,906 L90,892 L200,904 L330,890 L470,906 L610,892 L780,902 V3000 H0Z" fill="#fff6ee"/><path d="M0,906 L90,892 L200,904 L330,890 L470,906 L610,892 L780,902 V918 L610,908 L470,922 L330,906 L200,920 L90,908 L0,922Z" fill="#d9d3ee"/>
-<path d="M60,1010 L190,990 L300,1006 L200,1024Z M470,1120 L610,1102 L740,1118 L620,1136Z" fill="#fbe3d6"/>
+<path d="M60,1010 L190,990 L300,1006 L200,1024Z M470,1120 L610,1102 L740,1118 L620,1136Z" fill="#fbe3d6"/>${golge("golge-d", "M0,920 L330,908 L780,916 V3000 H0Z", 915, 1130)}
 <g class="sirada" style="--s:52s">${pgn(0, 972, 58, 'class="yal"')}${pgn(-56, 974, 40, 'class="yal" style="--g:#8d86a8"')}${pgn(-98, 974, 38, 'class="yal" style="--g:#8d86a8"')}</g>
 </svg>`
 
@@ -37,11 +40,11 @@ ${marti(430, 268, 1)}${marti(498, 240, .7)}${marti(1200, 262, .9)}${marti(1146, 
 <rect y="540" width="1600" height="360" fill="#d58fa6"/><rect y="590" width="1600" height="310" fill="#c181a8"/>
 <g class="pariltilar" fill="#ffd698"><rect x="560" y="552" width="480" height="9" rx="4.5"/><rect x="610" y="574" width="380" height="8" rx="4"/><rect x="540" y="597" width="210" height="8" rx="4"/><rect x="800" y="597" width="270" height="8" rx="4"/><rect x="650" y="620" width="330" height="8" rx="4"/><rect x="590" y="642" width="140" height="7" rx="3.5"/><rect x="860" y="642" width="160" height="7" rx="3.5"/></g>
 ${buzul(210, 590, 420, 330)}${buzul(1420, 600, 470, 390, -1)}${buzul(500, 566, 170, 116, -1)}${buzul(1130, 562, 150, 96)}
-<g class="kuyruk">${kuyruk(1050, 640, .75)}</g>
+<g class="kuyruk"><g>${kuyruk(1050, 640, .75)}</g></g>
 <g class="yuzer"><path d="M470,640 L500,622 H690 L716,640 L690,656 H492Z" fill="#fff0de"/><path d="M470,640 H716 L690,660 H492Z" fill="#c9b6dc"/>${pgn(545, 634, 46, 'class="yal"')}${pgn(590, 636, 54)}${pgn(636, 634, 40, 'class="yal" style="--g:#8d86a8"')}</g>
 <path d="M0,668 L120,650 L260,664 L420,652 L610,668 L820,654 L1010,668 L1220,650 L1400,664 L1600,648 V900 H0Z" fill="#fff6ee"/>
 <path d="M0,668 L120,650 L260,664 L420,652 L610,668 L820,654 L1010,668 L1220,650 L1400,664 L1600,648 V664 L1400,682 L1220,668 L1010,686 L820,672 L610,686 L420,670 L260,682 L120,668 L0,686Z" fill="#d9d3ee"/>
-<g fill="#fbe3d6"><path d="M60,760 L210,738 L330,752 L240,772Z M1240,748 L1420,734 L1540,752 L1390,770Z M620,850 L800,834 L980,848 L820,866Z"/></g>
+<g fill="#fbe3d6"><path d="M60,760 L210,738 L330,752 L240,772Z M1240,748 L1420,734 L1540,752 L1390,770Z M620,850 L800,834 L980,848 L820,866Z"/></g>${golge("golge-g", "M0,684 L420,672 L1010,688 L1600,664 V901 H0Z", 680, 872)}
 <g class="sirada" style="--s:70s">${pgn(0, 742, 62, 'class="yal"')}${pgn(-62, 744, 54, 'class="yal"')}${pgn(-114, 743, 40, 'class="yal" style="--g:#8d86a8"')}${pgn(-156, 744, 38, 'class="yal" style="--g:#8d86a8"')}</g>
 <g class="sirada ters" style="--s:92s">${pgn(0, 772, 70, 'class="yal"')}${pgn(76, 770, 60, 'class="yal" style="--g:#5a4a86"')}</g>
 ${pgn(170, 806, 104, 'class="yal2"')}${pgn(262, 812, 66, 'class="yal2" style="--g:#8d86a8;--b:-1s"')}${pgn(1390, 800, 92, 'class="yal2" style="--b:-2s;--g:#5a4a86"')}${pgn(1478, 810, 112, 'class="yal2"')}
@@ -54,7 +57,7 @@ export const izler = () => {
     const t = i / 64, [x, y] = f(t), [x2, y2] = f(t + .002), a = Math.atan2(y2 - y, x2 - x), k = i % 2 ? 17 : -17
     s.push(`<path transform="translate(${(x - Math.sin(a) * k).toFixed()} ${(y + Math.cos(a) * k).toFixed()}) rotate(${(a * 57.3 + 90 + (i % 2 ? 12 : -12)).toFixed()})" d="M0,14 Q-8,8 -13,-10 L-6,-5 L0,-15 L6,-5 L13,-10 Q8,8 0,14Z"/>`)
   }
-  return `<svg class="izler" viewBox="0 0 1600 1800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#f3cfbd">${s.join('')}</svg>`
+  return `<svg class="izler" viewBox="0 0 1600 1800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s.join('')}</svg>`
 }
 
 // Deniz alti: buzun kenarindan asagi

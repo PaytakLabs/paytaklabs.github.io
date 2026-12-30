@@ -1,7 +1,8 @@
 # Paytak Labs sitesi
 
 - `docs/` yayımlanan site. Buradaki `.html` dosyalarını elle değiştirme, üretiliyorlar.
-- `docs/stil.css`, `docs/site.js` görünüm ve hareket. Elle düzenlenir.
+- `araclar/stil.css` görünüm. `node araclar/site.mjs` bunu eski telefonlar için yedek değerler ekleyerek `docs/stil.css` olarak yazar.
+- `docs/site.js` hareket. Elle düzenlenir; eski telefonların bilmediği yeni yazım kullanılmaz (dosyanın başındaki not).
 - `araclar/site.mjs` bütün metinler, linkler, logo. Değiştirdikten sonra: `node araclar/site.mjs`
 - `araclar/dunya.mjs` sitenin kendi arka plani: buzullar, deniz alti, penguenler (oyunlardan çizim kullanmaz)
 - `araclar/sahneler.mjs` oyunların pencerelerindeki sahneler ve konuşan karakterler

@@ -1,17 +1,19 @@
+// Eski telefonlar icin: ?. , ??, bos catch ve AbortSignal.timeout kullanma; tek biri butun betigi durdurur.
 {
   // Dil: ilk ziyarette tarayicisi Turkce olmayanlari Ingilizce ana sayfaya gonderir, secimi hatirlar.
   let dil = null
-  try { dil = localStorage.getItem('dil') } catch {}
+  try { dil = localStorage.getItem('dil') } catch (_) {}
   const ana = document.body.classList.contains('ana'), tr = document.documentElement.lang === 'tr'
   if (ana && tr && !dil && !/^tr/i.test(navigator.language)) location.replace('en/' + location.hash)
-  document.querySelector('.dil')?.addEventListener('click', () => { try { localStorage.setItem('dil', tr ? 'en' : 'tr') } catch {} })
+  const dilDugme = document.querySelector('.dil')
+  if (dilDugme) dilDugme.addEventListener('click', () => { try { localStorage.setItem('dil', tr ? 'en' : 'tr') } catch (_) {} })
 
   // Telefonda ic sayfalarin menusu
   const menu = document.querySelector('.menu'), bas = document.querySelector('header')
   const ac = a => { bas.classList.toggle('acik', a); menu.setAttribute('aria-expanded', a) }
-  menu?.addEventListener('click', () => ac(!bas.classList.contains('acik')))
+  if (menu) menu.addEventListener('click', () => ac(!bas.classList.contains('acik')))
   addEventListener('click', e => { if (menu && !e.target.closest('.menu')) ac(false) })
-  addEventListener('keydown', e => { if (e.key === 'Escape' && bas?.classList.contains('acik')) { ac(false); menu.focus() } })
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bas && bas.classList.contains('acik')) { ac(false); menu.focus() } })
 
   // Logo: dokunulan harf yerinde yalpalar, A penguenleri imlece bakar.
   const logo = document.querySelector('.ana .logo')
@@ -22,13 +24,17 @@
       h.addEventListener('animationend', e => { if (e.animationName === 'yalpa') h.classList.remove('sek') })
     }
   }, 2300)
-  const gozler = document.querySelectorAll('.ana .buyuk .goz')
+  const gozler = document.querySelectorAll('.ana .buyuk .bak')
   addEventListener('pointermove', e => {
     for (const g of gozler) {
-      const k = g.parentNode.getBoundingClientRect(), x = e.clientX - k.x - k.width / 2, y = e.clientY - k.y - k.height * .4, u = Math.hypot(x, y) || 1, n = Math.min(8, u / 20)
+      const k = g.closest('.harf').getBoundingClientRect(), x = e.clientX - k.x - k.width / 2, y = e.clientY - k.y - k.height * .4, u = Math.hypot(x, y) || 1, n = Math.min(8, u / 20)
       g.setAttribute('transform', `translate(${(x / u * n).toFixed(1)} ${(y / u * n).toFixed(1)})`)
     }
   }, { passive: true })
+
+  // Ekranda olmayan sahnelerin hareketi durur
+  const bekci = new IntersectionObserver(l => { for (const g of l) g.target.classList.toggle('dur', !g.isIntersecting) })
+  for (const e of document.querySelectorAll('.giris, .tepe, .cerceve, .deniz')) bekci.observe(e)
 
   const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches
   if (sakin) for (const s of document.querySelectorAll('svg.koy')) s.pauseAnimations()
@@ -62,15 +68,18 @@
     form.addEventListener('submit', async e => {
       e.preventDefault()
       const ad = dugme.textContent
-      const v = Object.fromEntries(new FormData(form))
+      const v = {}
+      new FormData(form).forEach((d, k) => { v[k] = d })
       v.telefon = `${v.platform}: ${v.telefon}` // tabloda tek sutun
       dugme.disabled = true; dugme.textContent = form.dataset.bekle; hata.hidden = true
+      const iptal = window.AbortController ? new AbortController() : null, sure = setTimeout(() => { if (iptal) iptal.abort() }, 30000)
       try {
-        const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(v), signal: AbortSignal.timeout(30000) })
+        const y = await fetch(form.action, { method: 'POST', body: JSON.stringify(v), signal: iptal ? iptal.signal : undefined })
         if (!(await y.json()).tamam) throw 0
         const t = document.querySelector('.tamam')
-        document.querySelector('.basvuru .yazi').hidden = form.hidden = true; t.hidden = false; t.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' })
-      } catch { hata.hidden = false }
+        document.querySelector('.basvuru .yazi').hidden = form.hidden = true; form.parentNode.classList.add('bitti'); t.hidden = false; t.focus({ preventScroll: true }); document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0)
+      } catch (_) { hata.hidden = false }
+      clearTimeout(sure)
       dugme.disabled = false; dugme.textContent = ad
     })
   }
